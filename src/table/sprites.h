@@ -365,32 +365,38 @@ static const SpriteID SPR_NICO_EXTRA_BASE          = SPR_ZONING_INNER_HIGHLIGHT_
 static const SpriteID SPR_CARGO_ELECTRICITY        = SPR_NICO_EXTRA_BASE + 11;
 static const SpriteID SPR_CARGO_URANIUM            = SPR_NICO_EXTRA_BASE + 12;
 
-static const SpriteID SPR_BUS_TRUCK_STOP_DT_Y_W = SPR_ROADSTOP_BASE + 4;
+static const SpriteID SPR_BUS_TRUCK_STOP_DT_Y_W = SPR_ROADSTOP_BASE + 0;
 static const SpriteID SPR_BUS_TRUCK_STOP_DT_Y_E = SPR_ROADSTOP_BASE + 5;
-static const SpriteID SPR_BUS_TRUCK_STOP_DT_X_W = SPR_ROADSTOP_BASE + 6;
+static const SpriteID SPR_BUS_TRUCK_STOP_DT_X_W = SPR_ROADSTOP_BASE + 2;
 static const SpriteID SPR_BUS_TRUCK_STOP_DT_X_E = SPR_ROADSTOP_BASE + 7;
-static const SpriteID SPR_BUS_TRUCK_STOP_NE_GROUND        = 2708;
-static const SpriteID SPR_BUS_TRUCK_STOP_SE_GROUND        = 2709;
-static const SpriteID SPR_BUS_TRUCK_STOP_SW_GROUND        = 2710;
-static const SpriteID SPR_BUS_TRUCK_STOP_NW_GROUND        = 2711;
-static const SpriteID SPR_BUS_TRUCK_STOP_NE_BUILD_A       = 2712;
-static const SpriteID SPR_BUS_TRUCK_STOP_SE_BUILD_A       = 2713;
-static const SpriteID SPR_BUS_TRUCK_STOP_SW_BUILD_A       = 2714;
-static const SpriteID SPR_BUS_TRUCK_STOP_NW_BUILD_A       = 2715;
-static const SpriteID SPR_BUS_TRUCK_STOP_NE_BUILD_B       = 2716;
-static const SpriteID SPR_BUS_TRUCK_STOP_SE_BUILD_B       = 2717;
-static const SpriteID SPR_BUS_TRUCK_STOP_SW_BUILD_B       = 2718;
-static const SpriteID SPR_BUS_TRUCK_STOP_NW_BUILD_B       = 2719;
-static const SpriteID SPR_BUS_TRUCK_STOP_NE_BUILD_C       = 2720;
-static const SpriteID SPR_BUS_TRUCK_STOP_SE_BUILD_C       = 2721;
-static const SpriteID SPR_BUS_TRUCK_STOP_SW_BUILD_C       = 2722;
-static const SpriteID SPR_BUS_TRUCK_STOP_NW_BUILD_C       = 2723;
 
-static const SpriteID SPR_IMG_BUS_TRUCK_STATION     = 750;
+static const SpriteID SPR_CURSOR_BUS_TRUCK_STATION = SPR_NICO_EXTRA_BASE + 14;
+static const SpriteID SPR_IMG_BUS_TRUCK_STATION = SPR_NICO_EXTRA_BASE + 15;
+static const SpriteID SPR_IMG_BUS_TRUCK_STATION_BIG = SPR_NICO_EXTRA_BASE + 16;
+
+static const SpriteID SPR_BUS_TRUCK_STOP_NE_GROUND        = SPR_NICO_EXTRA_BASE + 17;
+static const SpriteID SPR_BUS_TRUCK_STOP_SE_GROUND        = SPR_NICO_EXTRA_BASE + 18;
+static const SpriteID SPR_BUS_TRUCK_STOP_SW_GROUND        = SPR_NICO_EXTRA_BASE + 19;
+static const SpriteID SPR_BUS_TRUCK_STOP_NW_GROUND        = SPR_NICO_EXTRA_BASE + 20;
+
+static const SpriteID SPR_BUS_TRUCK_STOP_NE_BUILD_A       = SPR_NICO_EXTRA_BASE + 21;
+static const SpriteID SPR_BUS_TRUCK_STOP_SE_BUILD_A       = SPR_NICO_EXTRA_BASE + 22;
+static const SpriteID SPR_BUS_TRUCK_STOP_SW_BUILD_A       = SPR_NICO_EXTRA_BASE + 23;
+static const SpriteID SPR_BUS_TRUCK_STOP_NW_BUILD_A       = SPR_NICO_EXTRA_BASE + 24;
+
+static const SpriteID SPR_BUS_TRUCK_STOP_NE_BUILD_B       = SPR_NICO_EXTRA_BASE + 25;
+static const SpriteID SPR_BUS_TRUCK_STOP_SE_BUILD_B       = SPR_NICO_EXTRA_BASE + 26;
+static const SpriteID SPR_BUS_TRUCK_STOP_SW_BUILD_B       = SPR_NICO_EXTRA_BASE + 27;
+static const SpriteID SPR_BUS_TRUCK_STOP_NW_BUILD_B       = SPR_NICO_EXTRA_BASE + 28;
+
+static const SpriteID SPR_BUS_TRUCK_STOP_NE_BUILD_C       = SPR_NICO_EXTRA_BASE + 29;
+static const SpriteID SPR_BUS_TRUCK_STOP_SE_BUILD_C       = SPR_NICO_EXTRA_BASE + 30;
+static const SpriteID SPR_BUS_TRUCK_STOP_SW_BUILD_C       = SPR_NICO_EXTRA_BASE + 31;
+static const SpriteID SPR_BUS_TRUCK_STOP_NW_BUILD_C       = SPR_NICO_EXTRA_BASE + 32;
 
 
 // 12 is offset for some fucking shit idk man, just keep it there
-static const uint16_t NICO_EXTRA_SPRITE_COUNT = 12 + 6;
+static const uint16_t NICO_EXTRA_SPRITE_COUNT = 12 + 21;
 
 /* Sprites for the route step marker. */
 static const SpriteID SPR_ROUTE_STEP_BASE          = SPR_NICO_EXTRA_BASE + NICO_EXTRA_SPRITE_COUNT;

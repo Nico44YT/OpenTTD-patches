@@ -316,7 +316,8 @@ inline bool IsBayRoadStopTile(TileIndex t)
  */
 inline bool IsDriveThroughStopTile(TileIndex t)
 {
-	return IsAnyRoadStopTile(t) && GetStationGfx(t) >= GFX_TRUCK_BUS_DRIVETHROUGH_OFFSET;
+	if (!IsAnyRoadStopTile(t)) return false;
+	return GetStationGfx(t) >= GFX_TRUCK_BUS_DRIVETHROUGH_OFFSET;
 }
 
 /**

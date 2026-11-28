@@ -7,6 +7,8 @@ if(GRFCODEC_FOUND)
     include(CreateGrfCommand)
     create_grf_command(
         NFO_SOURCE_FILES ${CMAKE_CURRENT_SOURCE_DIR}/cargo_types.nfo
+                         ${CMAKE_CURRENT_SOURCE_DIR}/bus_truck_station.nfo
         PNG_SOURCE_FILES ${CMAKE_CURRENT_SOURCE_DIR}/cargo_types.png
+                         ${CMAKE_CURRENT_SOURCE_DIR}/bus_truck_station.png
     )
 endif()

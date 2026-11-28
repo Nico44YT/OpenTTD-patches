@@ -1,0 +1,53 @@
+
+// This file is part of OpenTTD Nicos Edition.
+// OpenTTD is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 2.
+// OpenTTD is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+// See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with OpenTTD. If not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0>.
+//
+// Format: spritenum imagefile depth xpos ypos xsize ysize xrel yrel zoom flags
+
+   -1 * 0	 0C "Bus Truck Station"
+   // Cursor Icon
+   -1 sprites/bus_truck_station.png 8bpp    2  89  27  36  0  0  normal
+    | sprites/bus_truck_station.png 8bpp    2 131  54  72  0  0  zi2
+
+   // Small Badge Icon
+   -1 sprites/bus_truck_station.png 8bpp   35  89  20  20  0  0  normal
+   // Big Badge Icon
+   -1 sprites/bus_truck_station.png 8bpp   57  89  40  40  0  0  normal
+
+   // North-East Ground X:1
+   -1 sprites/bus_truck_station.png 8bpp    2   2  64  31  -31  0  normal chunked
+   // South-East Ground X:2
+   -1 sprites/bus_truck_station.png 8bpp   82   2  64  31  -31  0  normal chunked
+   // South-West Ground X:3
+   -1 sprites/bus_truck_station.png 8bpp  162   2  64  31  -31  0  normal chunked
+   // North-West Ground X:4
+   -1 sprites/bus_truck_station.png 8bpp  242   2  64  31  -31  0  normal chunked
+
+   // North-East Bus-Bench X:1
+   -1 sprites/bus_truck_station.png 8bpp    2  35  24   23  -24   -8  normal
+   // South-East Bus-Bench X:2
+   -1 sprites/bus_truck_station.png 8bpp   82  35  26  21   -5   -9  normal
+   // South-West Bus-Bench X:3
+   -1 sprites/bus_truck_station.png 8bpp  162  35  27  21  -19   -8  normal
+   // North-West Bus-Bench X:4
+   -1 sprites/bus_truck_station.png 8bpp  242  35  26  21    1   -5  normal
+
+   // North-East Truck-Storage X:1
+   -1 sprites/bus_truck_station.png 8bpp   30  35  36   25   -5   -7  normal
+   // South-East Truck-Storage X:2
+   -1 sprites/bus_truck_station.png 8bpp  110  35  36   25  -31   -8  normal
+   // South-West Truck-Storage X:3
+   -1 sprites/bus_truck_station.png 8bpp  190  35  36   26   -3   -9  normal
+   // North-West Truck-Storage X:4
+   -1 sprites/bus_truck_station.png 8bpp  270  35  36   28  -29  -10  normal
+
+   // North-East Fence X:1
+   -1 sprites/bus_truck_station.png 8bpp   2  62  28   18  -21   -7  normal
+   // South-East Fence X:2
+   -1 sprites/bus_truck_station.png 8bpp  82  58  25   19    0   -6  normal
+   // South-West Fence X:3
+   -1 sprites/bus_truck_station.png 8bpp  162  64  28   16  -25   -5  normal
+   // North-West Fence X:4
+   -1 sprites/bus_truck_station.png 8bpp  242  58  25   20   -3   -8  normal

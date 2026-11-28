@@ -72,3 +72,4 @@
 // The real data of the GRF is acquired from several subfiles.
 //
 #include "cargo_types.nfo"
+#include "bus_truck_station.nfo"
