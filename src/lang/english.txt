@@ -5640,7 +5640,8 @@ STR_INDUSTRY_NAME_OIL_RIG                                       :Oil Rig
 STR_INDUSTRY_NAME_FACTORY                                       :Factory
 STR_INDUSTRY_NAME_PRINTING_WORKS                                :Printing Works
 STR_INDUSTRY_NAME_STEEL_MILL                                    :Steel Mill
-STR_INDUSTRY_NAME_FARM                                          :Farm
+STR_INDUSTRY_NAME_WHEAT_FARM                                    :Wheat Farm
+STR_INDUSTRY_NAME_GRAIN_FARM                                    :Grain Farm
 STR_INDUSTRY_NAME_COPPER_ORE_MINE                               :Copper Ore Mine
 STR_INDUSTRY_NAME_OIL_WELLS                                     :Oil Wells
 STR_INDUSTRY_NAME_BANK                                          :Bank
@@ -5655,7 +5656,6 @@ STR_INDUSTRY_NAME_RUBBER_PLANTATION                             :Rubber Plantati
 STR_INDUSTRY_NAME_WATER_SUPPLY                                  :Water Supply
 STR_INDUSTRY_NAME_WATER_TOWER                                   :Water Tower
 STR_INDUSTRY_NAME_FACTORY_2                                     :Factory
-STR_INDUSTRY_NAME_FARM_2                                        :Farm
 STR_INDUSTRY_NAME_LUMBER_MILL                                   :Lumber Mill
 STR_INDUSTRY_NAME_COTTON_CANDY_FOREST                           :Candyfloss Forest
 STR_INDUSTRY_NAME_CANDY_FACTORY                                 :Sweet Factory

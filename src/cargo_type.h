@@ -31,7 +31,7 @@ DECLARE_INCREMENT_DECREMENT_OPERATORS(CargoType)
  * @{
  */
 
-/* Temperate */
+/* Default */
 static constexpr CargoLabel CT_PASSENGERS{"PASS"}; ///< Cargo label for passengers.
 static constexpr CargoLabel CT_COAL{"COAL"}; ///< Cargo label for coal.
 static constexpr CargoLabel CT_MAIL{"MAIL"}; ///< Cargo label for mail.
@@ -45,14 +45,10 @@ static constexpr CargoLabel CT_STEEL{"STEL"}; ///< Cargo label for steel.
 static constexpr CargoLabel CT_VALUABLES{"VALU"}; ///< Cargo label for valuables.
 static constexpr CargoLabel CT_ELECTRICITY{"ELEC"}; ///< Cargo label for electricity (kWh).
 static constexpr CargoLabel CT_URANIUM{"URAN"}; ///< Cargo label for uranium.
-
-/* Arctic */
 static constexpr CargoLabel CT_WHEAT{"WHEA"}; ///< Cargo label for wheat.
 static constexpr CargoLabel CT_PAPER{"PAPR"}; ///< Cargo label for paper.
 static constexpr CargoLabel CT_GOLD{"GOLD"}; ///< Cargo label for gold.
 static constexpr CargoLabel CT_FOOD{"FOOD"}; ///< Cargo label for food.
-
-/* Tropic */
 static constexpr CargoLabel CT_RUBBER{"RUBR"}; ///< Cargo label for rubber.
 static constexpr CargoLabel CT_FRUIT{"FRUT"}; ///< Cargo label for fruits.
 static constexpr CargoLabel CT_MAIZE{"MAIZ"}; ///< Cargo label for maize.
@@ -78,7 +74,7 @@ static constexpr CargoLabel CT_NONE = CT_PASSENGERS;
 
 static constexpr CargoLabel CT_INVALID{"\xFF\xFF\xFF\xFF"}; ///< Invalid cargo type.
 
-static constexpr CargoType NUM_ORIGINAL_CARGO{14}; ///< Original number of cargo types.
+static constexpr CargoType NUM_ORIGINAL_CARGO{13}; ///< Original number of cargo types.
 static constexpr CargoType NUM_CARGO{64}; ///< Maximum number of cargo types in a game.
 
 /* CARGO_AUTO_REFIT and CARGO_NO_REFIT are stored in save-games for refit-orders, so should not be changed. */
