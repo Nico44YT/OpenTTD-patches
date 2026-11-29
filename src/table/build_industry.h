@@ -1188,8 +1188,8 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         {}, // Sounds table
         205, // Cost Multiplier
         0xB3333333, // Prospecting Chance
-        0, 0, 3, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
-        0, 0, 4, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
+        3, 0, 3, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
+        4, 0, 4, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
         10, // Map Color
         IT_FACTORY_2, // Proximity Refusal 1
         IT_INVALID, // Proximity Refusal 2
@@ -1217,8 +1217,8 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         {}, // Sounds table
         208, // Cost Multiplier
         0x99999999, // Prospecting Chance
-        0, 3, 0, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
-        0, 4, 0, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
+        3, 3, 0, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
+        4, 4, 0, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
         194, // Map Color
         IT_BANK, // Proximity Refusal 1
         IT_INVALID, // Proximity Refusal 2
@@ -1246,8 +1246,8 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         {}, // Sounds table
         213, // Cost Multiplier
         0x99999999, // Prospecting Chance
-        0, 0, 3, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
-        0, 0, 4, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
+        3, 0, 3, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
+        4, 0, 4, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
         184, // Map Color
         IT_BANK, // Proximity Refusal 1
         IT_INVALID, // Proximity Refusal 2
@@ -1423,8 +1423,8 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         {}, // Sounds table
         135, // Cost Multiplier
         0xFFFFFFFF, // Prospecting Chance
-        0, 0, 0, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
-        0, 0, 0, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
+        3, 0, 0, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
+        2, 0, 0, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
         194, // Map Color
         IT_FACTORY_2, // Proximity Refusal 1
         IT_INVALID, // Proximity Refusal 2
@@ -1481,8 +1481,8 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         _sawmill_sounds, // Sounds table
         227, // Cost Multiplier
         0xFFFFFFFF, // Prospecting Chance
-        0, 2, 0, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
-        0, 5, 0, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
+        2, 2, 0, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
+        5, 5, 0, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
         10, // Map Color
         IT_FOREST, // Proximity Refusal 1
         IT_PRINTING_WORKS, // Proximity Refusal 2
@@ -1660,8 +1660,8 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         _factory_sounds, // Sounds table
         208, // Cost Multiplier
         0xFFFFFFFF, // Prospecting Chance
-        0, 0, 2, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
-        0, 0, 4, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
+        2, 0, 2, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
+        4, 0, 4, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
         174, // Map Color
         IT_RUBBER_PLANTATION, // Proximity Refusal 1
         IT_COPPER_MINE, // Proximity Refusal 2
@@ -1784,7 +1784,7 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         IT_INVALID, // Proximity Refusal 2
         IT_INVALID, // Proximity Refusal 3
         IndustryCheck::Plantation, // Check Procedure Index
-        MCT_LIVESTOCK_FRUIT, 10, // Output(1): Cargo, Rate
+        CT_FRUIT, 10, // Output(1): Cargo, Rate
         CT_INVALID, 0, // Output(2): Cargo, Rate
         15, // Minimum Cargo moved to station
         CT_INVALID, 256, // Input(1): Cargo, Multiplier
@@ -1808,8 +1808,8 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         {}, // Sounds table
         199, // Cost Multiplier
         0xB3333333, // Prospecting Chance
-        3, 0, 3, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
-        4, 0, 4, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
+        0, 0, 3, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
+        0, 0, 4, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
         37, // Map Color
         IT_WATER_TOWER, // Proximity Refusal 1
         IT_INVALID, // Proximity Refusal 2
@@ -1837,8 +1837,8 @@ extern const IndustrySpec _origin_industry_specs[NEW_INDUSTRYOFFSET] = {
         {}, // Sounds table
         115, // Cost Multiplier
         0xFFFFFFFF, // Prospecting Chance
-        4, 0, 4, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
-        1, 0, 8, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
+        0, 0, 4, 0, // Appear Chance Ingame (Temperate, Arctic, Tropic, Toyland)
+        0, 0, 8, 0, // Appear Chance Random (Temperate, Arctic, Tropic, Toyland)
         208, // Map Color
         IT_WATER_SUPPLY, // Proximity Refusal 1
         IT_INVALID, // Proximity Refusal 2

@@ -84,6 +84,7 @@ static const CargoSpec _default_cargo[] = {
 	MK(  14, CT_COPPER_ORE,   184, 16, 0x100, 4892, 12, 255,  true,       TownAcceptanceEffect::None,   COPPER_ORE,   COPPER_ORE,       STR_TONS, CargoClasses({CargoClass::Bulk, CargoClass::NonPotable})),
 	MK(  15, CT_WATER,         10, 16, 0x100, 4664, 20,  80,  true,      TownAcceptanceEffect::Water,        WATER,        WATER,     STR_LITERS, CargoClasses({CargoClass::Liquid, CargoClass::Potable})),
 	MK(  16, CT_RUBBER,         6, 16, 0x100, 4437,  2,  20,  true,       TownAcceptanceEffect::None,       RUBBER,       RUBBER,     STR_LITERS, CargoClasses({CargoClass::Liquid, CargoClass::NonPotable})),
+	//region / Toyland /
 	MK(  17, CT_SUGAR,          6, 16, 0x100, 4437, 20, 255,  true,       TownAcceptanceEffect::None,        SUGAR,        SUGAR,       STR_TONS, CargoClasses({CargoClass::Bulk, CargoClass::Potable})),
 	MK(  18, CT_TOYS,         174,  2, 0x100, 5574, 25, 255,  true,       TownAcceptanceEffect::None,         TOYS,          TOY,      STR_ITEMS, CargoClasses({CargoClass::PieceGoods})),
 	MK(  19, CT_BATTERIES,    208,  4, 0x100, 4322,  2,  30,  true,       TownAcceptanceEffect::None,    BATTERIES,      BATTERY,      STR_ITEMS, CargoClasses({CargoClass::PieceGoods})),
@@ -94,7 +95,7 @@ static const CargoSpec _default_cargo[] = {
 	MK(  24, CT_BUBBLES,       10,  1, 0x100, 5077, 20,  80,  true,       TownAcceptanceEffect::None,      BUBBLES,       BUBBLE,      STR_ITEMS, CargoClasses({CargoClass::PieceGoods})),
 	MK(  25, CT_PLASTIC,      202, 16, 0x100, 4664, 30, 255,  true,       TownAcceptanceEffect::None,      PLASTIC,      PLASTIC,     STR_LITERS, CargoClasses({CargoClass::Liquid})),
 	MK(  26, CT_FIZZY_DRINKS,  48,  2, 0x100, 6250, 30,  50,  true,       TownAcceptanceEffect::Food, FIZZY_DRINKS,  FIZZY_DRINK,      STR_ITEMS, CargoClasses({CargoClass::PieceGoods})),
-
+	//endregion
 	MK(  27, CT_ELECTRICITY,  152,  0, 0x100, 3185,  0,  24, false,       TownAcceptanceEffect::None,  ELECTRICITY,  ELECTRICITY,       STR_UNIT, CargoClasses({CargoClass::Electricity})),
 	MK(  28, CT_URANIUM,      152,  0, 0x100, 3185,  0,  24, false,       TownAcceptanceEffect::None,  URANIUM,  URANIUM,       STR_TONS, CargoClasses({CargoClass::Hazardous})),
 
@@ -110,11 +111,34 @@ static const std::variant<CargoLabel, int> _default_climate_cargo[NUM_LANDSCAPE]
 	{
 		CT_PASSENGERS, CT_COAL,   CT_MAIL,
 		CT_OIL,  CT_LIVESTOCK, CT_GOODS,
-		CT_GRAIN,  CT_WOOD, CT_IRON_ORE,
-		CT_STEEL,   CT_VALUABLES, CT_ELECTRICITY, CT_URANIUM
+		CT_GRAIN,  CT_WHEAT, CT_MAIZE, CT_WOOD, CT_IRON_ORE,
+		CT_STEEL,   CT_VALUABLES, CT_GOLD, CT_DIAMONDS,
+		CT_PAPER, CT_FOOD, CT_COPPER_ORE, CT_WATER, CT_RUBBER,
+		CT_ELECTRICITY, CT_URANIUM
 	},
-	{ CT_PASSENGERS, CT_COAL,   CT_MAIL, CT_OIL,  CT_LIVESTOCK, CT_GOODS, CT_WHEAT,  CT_WOOD,              CT_PAPER,   CT_GOLD,      CT_FOOD, CT_NONE, CT_NONE },
-	{ CT_PASSENGERS, CT_RUBBER, CT_MAIL, 4,       CT_FRUIT,     CT_GOODS, CT_MAIZE,  11,      CT_COPPER_ORE,   CT_WATER,   CT_DIAMONDS,  CT_FOOD, },
-	{ CT_PASSENGERS, CT_SUGAR,  CT_MAIL, CT_TOYS, CT_BATTERIES, CT_CANDY, CT_TOFFEE, CT_COLA, CT_COTTON_CANDY, CT_BUBBLES, CT_PLASTIC,   CT_FIZZY_DRINKS, },
+{
+	CT_PASSENGERS, CT_COAL,   CT_MAIL,
+	CT_OIL,  CT_LIVESTOCK, CT_GOODS,
+	CT_GRAIN,  CT_WHEAT, CT_MAIZE, CT_WOOD, CT_IRON_ORE,
+	CT_STEEL,   CT_VALUABLES, CT_GOLD, CT_DIAMONDS,
+	CT_PAPER, CT_FOOD, CT_COPPER_ORE, CT_WATER, CT_RUBBER,
+	CT_ELECTRICITY, CT_URANIUM
+},
+{
+	CT_PASSENGERS, CT_COAL,   CT_MAIL,
+	CT_OIL,  CT_LIVESTOCK, CT_GOODS,
+	CT_GRAIN,  CT_WHEAT, CT_MAIZE, CT_WOOD, CT_IRON_ORE,
+	CT_STEEL,   CT_VALUABLES, CT_GOLD, CT_DIAMONDS,
+	CT_PAPER, CT_FOOD, CT_COPPER_ORE, CT_WATER, CT_RUBBER,
+	CT_ELECTRICITY, CT_URANIUM
+},
+{
+	CT_PASSENGERS, CT_COAL,   CT_MAIL,
+	CT_OIL,  CT_LIVESTOCK, CT_GOODS,
+	CT_GRAIN,  CT_WHEAT, CT_MAIZE, CT_WOOD, CT_IRON_ORE,
+	CT_STEEL,   CT_VALUABLES, CT_GOLD, CT_DIAMONDS,
+	CT_PAPER, CT_FOOD, CT_COPPER_ORE, CT_WATER, CT_RUBBER,
+	CT_ELECTRICITY, CT_URANIUM
+}
 };
 
