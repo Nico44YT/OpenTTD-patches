@@ -443,10 +443,10 @@ struct TraditionalSelectGameWindow : public Window {
 	void OnInvalidateData([[maybe_unused]] int data = 0, [[maybe_unused]] bool gui_scope = true) override
 	{
 		if (!gui_scope) return;
-		this->SetWidgetLoweredState(WID_SGI_TEMPERATE_LANDSCAPE, _settings_newgame.game_creation.landscape == LandscapeType::Temperate);
-		this->SetWidgetLoweredState(WID_SGI_ARCTIC_LANDSCAPE,    _settings_newgame.game_creation.landscape == LandscapeType::Arctic);
-		this->SetWidgetLoweredState(WID_SGI_TROPIC_LANDSCAPE,    _settings_newgame.game_creation.landscape == LandscapeType::Tropic);
-		this->SetWidgetLoweredState(WID_SGI_TOYLAND_LANDSCAPE,   _settings_newgame.game_creation.landscape == LandscapeType::Toyland);
+		this->SetWidgetLoweredState(WID_SGI_TEMPERATE_LANDSCAPE, true);
+		this->SetWidgetLoweredState(WID_SGI_ARCTIC_LANDSCAPE,    false);
+		this->SetWidgetLoweredState(WID_SGI_TROPIC_LANDSCAPE,    false);
+		this->SetWidgetLoweredState(WID_SGI_TOYLAND_LANDSCAPE,   false);
 
 		if (!_settings_client.gui.traditional_intro_menu) {
 			this->Close();

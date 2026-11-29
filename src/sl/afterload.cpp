@@ -3408,7 +3408,7 @@ bool AfterLoadGame()
 	if (IsSavegameVersionBefore(SLV_165)) {
 		for (Town *t : Town::Iterate()) {
 			/* Set the default cargo requirement for town growth */
-			switch (_settings_game.game_creation.landscape) {
+			switch (GetTileLandscape(t->xy)) {
 				case LandscapeType::Arctic:
 					if (FindFirstCargoWithTownAcceptanceEffect(TownAcceptanceEffect::Food) != nullptr) t->goal[TownAcceptanceEffect::Food] = TOWN_GROWTH_WINTER;
 					break;

@@ -62,17 +62,17 @@ static CommandCost ClearTile_Clear(TileIndex tile, DoCommandFlags flags)
 	return price;
 }
 
-SpriteID GetSpriteIDForClearLand(const Slope slope, uint8_t density)
+SpriteID GetSpriteIDForClearLand(LandscapeType landscape, const Slope slope, uint8_t density)
 {
 	return _clear_land_sprites_grass[density] + SlopeToSpriteOffset(slope);
 }
 
 void DrawClearLandTile(const TileInfo *ti, uint8_t density)
 {
-	DrawGroundSprite(GetSpriteIDForClearLand(ti->tileh, density), PAL_NONE);
+	DrawGroundSprite(GetSpriteIDForClearLand(GetTileLandscape(ti->tile), ti->tileh, density), PAL_NONE);
 }
 
-SpriteID GetSpriteIDForRoughLand(const Slope slope, const uint rough_index)
+SpriteID GetSpriteIDForRoughLand(LandscapeType landscape, const Slope slope, const uint rough_index)
 {
 	if (slope != SLOPE_FLAT) {
 		return SPR_FLAT_ROUGH_LAND + SlopeToSpriteOffset(slope);
@@ -87,10 +87,10 @@ SpriteID GetSpriteIDForRoughLand(const Slope slope, const uint rough_index)
  */
 void DrawRoughLandTile(const TileInfo *ti)
 {
-	DrawGroundSprite(GetSpriteIDForRoughLand(ti->tileh, GB(TileHash(ti->x, ti->y), 4, 3)), PAL_NONE);
+	DrawGroundSprite(GetSpriteIDForRoughLand(GetTileLandscape(ti->tile), ti->tileh, GB(TileHash(ti->x, ti->y), 4, 3)), PAL_NONE);
 }
 
-SpriteID GetSpriteIDForRocks(const Slope slope, const uint tile_hash)
+SpriteID GetSpriteIDForRocks(LandscapeType landscape, const Slope slope, const uint tile_hash)
 {
 	return ((HasGrfMiscBit(GrfMiscBit::SecondRockyTileSet) && (tile_hash & 1)) ? SPR_FLAT_ROCKY_LAND_2 : SPR_FLAT_ROCKY_LAND_1) + SlopeToSpriteOffset(slope);
 }
@@ -118,7 +118,7 @@ bool DrawCustomSpriteIDForRocks(const TileInfo *ti, uint8_t slope_to_sprite_offs
 	return false;
 }
 
-SpriteID GetSpriteIDForFields(const Slope slope, const uint field_type)
+SpriteID GetSpriteIDForFields(LandscapeType landscape, const Slope slope, const uint field_type)
 {
 	return _clear_land_sprites_farmland[field_type] + SlopeToSpriteOffset(slope);
 }
@@ -128,7 +128,7 @@ inline SpriteID GetSpriteIDForSnowDesertUsingOffset(const uint slope_to_sprite_o
 	return _clear_land_sprites_snow_desert[density] + slope_to_sprite_offset;
 }
 
-SpriteID GetSpriteIDForSnowDesert(const Slope slope, const uint density)
+SpriteID GetSpriteIDForSnowDesert(LandscapeType landscape, const Slope slope, const uint density)
 {
 	return _clear_land_sprites_snow_desert[density] + SlopeToSpriteOffset(slope);
 }
@@ -216,7 +216,7 @@ static void DrawTile_Clear(TileInfo *ti, DrawTileProcParams params)
 
 		case ClearGround::Fields:
 			if (params.min_visible_height <= (4 * ZOOM_BASE)) {
-				DrawGroundSprite(GetSpriteIDForFields(ti->tileh, GetFieldType(ti->tile)), PAL_NONE);
+				DrawGroundSprite(GetSpriteIDForFields(GetTileLandscape(ti->tile), ti->tileh, GetFieldType(ti->tile)), PAL_NONE);
 				DrawClearLandFence(ti);
 			}
 			break;
@@ -236,7 +236,7 @@ static void DrawTile_Clear(TileInfo *ti, DrawTileProcParams params)
 			break;
 
 		case ClearGround::Desert:
-			if (!params.no_ground_tiles) DrawGroundSprite(GetSpriteIDForSnowDesert(ti->tileh, GetClearDensity(ti->tile)), PAL_NONE);
+			if (!params.no_ground_tiles) DrawGroundSprite(GetSpriteIDForSnowDesert(GetTileLandscape(ti->tile), ti->tileh, GetClearDensity(ti->tile)), PAL_NONE);
 			break;
 
 		default:
@@ -372,7 +372,7 @@ static void TileLoop_Clear(TileIndex tile)
 {
 	AmbientSoundEffect(tile);
 
-	switch (_settings_game.game_creation.landscape) {
+	switch (GetTileLandscape(tile)) {
 		case LandscapeType::Tropic: TileLoopClearDesert(tile); break;
 		case LandscapeType::Arctic: TileLoopClearAlps(tile);   break;
 		default: break;

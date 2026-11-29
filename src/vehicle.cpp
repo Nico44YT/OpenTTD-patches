@@ -2404,7 +2404,7 @@ bool Vehicle::HandleBreakdown()
 						/* FALL THROUGH */
 						case BREAKDOWN_CRITICAL:
 							if (!PlayVehicleSound(this, VehicleSoundEvent::Breakdown)) {
-								SndPlayVehicleFx((_settings_game.game_creation.landscape != LandscapeType::Toyland) ? SND_10_BREAKDOWN_TRAIN_SHIP : SND_3A_BREAKDOWN_TRAIN_SHIP_TOYLAND, this);
+								SndPlayVehicleFx(SND_10_BREAKDOWN_TRAIN_SHIP, this);
 							}
 							if (!this->vehstatus.Test(VehState::Hidden) && !EngInfo(this->engine_type)->misc_flags.Test(EngineMiscFlag::NoBreakdownSmoke) && this->breakdown_delay > 0) {
 								EffectVehicle *u = CreateEffectVehicleRel(this, 4, 4, 5, EV_BREAKDOWN_SMOKE);
@@ -2457,9 +2457,7 @@ bool Vehicle::HandleBreakdown()
 					case BREAKDOWN_CRITICAL:
 						if (!PlayVehicleSound(this, VehicleSoundEvent::Breakdown)) {
 							bool train_or_ship = this->type == VehicleType::Train || this->type == VehicleType::Ship;
-							SndPlayVehicleFx((_settings_game.game_creation.landscape != LandscapeType::Toyland) ?
-								(train_or_ship ? SND_10_BREAKDOWN_TRAIN_SHIP : SND_0F_BREAKDOWN_ROADVEHICLE) :
-								(train_or_ship ? SND_3A_BREAKDOWN_TRAIN_SHIP_TOYLAND : SND_35_BREAKDOWN_ROADVEHICLE_TOYLAND), this);
+							SndPlayVehicleFx(train_or_ship ? SND_10_BREAKDOWN_TRAIN_SHIP : SND_0F_BREAKDOWN_ROADVEHICLE, this);
 						}
 						if (!this->vehstatus.Test(VehState::Hidden) && !EngInfo(this->engine_type)->misc_flags.Test(EngineMiscFlag::NoBreakdownSmoke) && this->breakdown_delay > 0) {
 							EffectVehicle *u = CreateEffectVehicleRel(this, 4, 4, 5, EV_BREAKDOWN_SMOKE);

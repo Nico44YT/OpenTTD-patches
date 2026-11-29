@@ -1646,9 +1646,11 @@ struct CompanyInfrastructureWindow : Window
 		this->railtypes = {};
 		this->roadtypes = {};
 
+		LandscapeType landscape = LandscapeType::Temperate;
+
 		/* Find the used railtypes. */
 		for (const Engine *e : Engine::IterateType(VehicleType::Train)) {
-			if (!e->info.climates.Test(_settings_game.game_creation.landscape)) continue;
+			if (!e->info.climates.Test(landscape)) continue;
 
 			this->railtypes.Set(GetAllIntroducesRailTypes(e->VehInfo<RailVehicleInfo>().railtypes));
 		}
@@ -1659,7 +1661,7 @@ struct CompanyInfrastructureWindow : Window
 
 		/* Find the used roadtypes. */
 		for (const Engine *e : Engine::IterateType(VehicleType::Road)) {
-			if (!e->info.climates.Test(_settings_game.game_creation.landscape)) continue;
+			if (!e->info.climates.Test(landscape)) continue;
 
 			this->roadtypes.Set(GetRoadTypeInfo(e->VehInfo<RoadVehicleInfo>().roadtype)->introduces_roadtypes);
 		}

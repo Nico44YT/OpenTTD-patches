@@ -548,7 +548,7 @@ static void HeightMapSineTransform(Height h_min, Height h_max)
 		switch (_settings_game.game_creation.average_height) {
 			case GenworldAverageHeight::Auto:
 				/* Apply sine transform depending on landscape type */
-				switch (_settings_game.game_creation.landscape) {
+				switch (LandscapeType::Temperate) {
 					case LandscapeType::Temperate: fheight = SineTransformNormal(fheight); break;
 					case LandscapeType::Tropic: fheight = SineTransformLowlands(fheight); break;
 					case LandscapeType::Arctic: fheight = SineTransformPlateaus(fheight); break;

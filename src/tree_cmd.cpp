@@ -60,7 +60,7 @@ static const uint16_t EDITOR_TREE_DIV = 5;                   ///< Game editor tr
 static bool IsTreeDisallowedByArcticPerfectMode(TileIndex tile)
 {
 	return (_settings_game.game_creation.tree_placer == TreePlacer::Perfect) &&
-			(_settings_game.game_creation.landscape == LandscapeType::Arctic) &&
+			(GetTileLandscape(tile) == LandscapeType::Arctic) &&
 			(GetTileZ(tile) > (HighestTreePlacementSnowLine() + _settings_game.construction.trees_around_snow_line_range));
 }
 
@@ -200,7 +200,7 @@ static void RecalculateArcticTreeOccuranceArray()
  */
 static TreeType GetRandomTreeType(TileIndex tile, uint seed)
 {
-	switch (_settings_game.game_creation.landscape) {
+	switch (GetTileLandscape(tile)) {
 		case LandscapeType::Temperate:
 			return static_cast<TreeType>(seed * TREE_COUNT_TEMPERATE / 256 + TREE_TEMPERATE);
 
@@ -492,11 +492,11 @@ int MaxTreeCount(const TileIndex tile)
 
 	int max_trees_z_based = round_up_divide(tile_z * 4, GetSparseTreeRange());
 	max_trees_z_based = std::max(1, max_trees_z_based);
-	max_trees_z_based += (_settings_game.game_creation.landscape != LandscapeType::Tropic ? 0 : 1);
+	max_trees_z_based += (GetTileLandscape(tile) != LandscapeType::Tropic ? 0 : 1);
 
 	int max_trees_snow_line_based = 4;
 
-	if (_settings_game.game_creation.landscape == LandscapeType::Arctic) {
+	if (GetTileLandscape(tile) == LandscapeType::Arctic) {
 		if (_settings_game.construction.trees_around_snow_line_range != _previous_trees_around_snow_line_range) RecalculateArcticTreeOccuranceArray();
 		const uint height_above_snow_line = std::max<int>(0, tile_z - HighestTreePlacementSnowLine());
 		max_trees_snow_line_based = (height_above_snow_line < _arctic_tree_occurance.size()) ?
@@ -539,7 +539,7 @@ void PlaceTreesRandomly()
 			/* The higher we get, the more trees we plant */
 			j = ht * 2;
 			/* Above snowline more trees! */
-			if (_settings_game.game_creation.landscape == LandscapeType::Arctic && ht > GetSnowLine()) j *= 3;
+			if (GetTileLandscape(tile) == LandscapeType::Arctic && ht > GetSnowLine()) j *= 3;
 			/* Scale generation by maximum map height. */
 			if (max_height > MAP_HEIGHT_LIMIT_ORIGINAL) j = j * MAP_HEIGHT_LIMIT_ORIGINAL / max_height;
 			while (j--) {
@@ -549,21 +549,21 @@ void PlaceTreesRandomly()
 	} while (--i);
 
 	/* place extra trees at rainforest area */
-	if (_settings_game.game_creation.landscape == LandscapeType::Tropic) {
-		i = Map::ScaleBySize(DEFAULT_RAINFOREST_TREE_STEPS);
-		if (_game_mode == GameMode::Editor) i /= EDITOR_TREE_DIV;
+	i = Map::ScaleBySize(DEFAULT_RAINFOREST_TREE_STEPS);
+	if (_game_mode == GameMode::Editor) i /= EDITOR_TREE_DIV;
 
-		do {
-			uint32_t r = Random();
-			TileIndex tile = RandomTileSeed(r);
+	do {
+		uint32_t r = Random();
+		TileIndex tile = RandomTileSeed(r);
 
+		if (GetTileLandscape(tile) == LandscapeType::Tropic) {
 			IncreaseGeneratingWorldProgress(GenWorldProgress::Trees);
 
 			if (GetTropicZone(tile) == TropicZone::Rainforest && CanPlantTreesOnTile(tile, false)) {
 				PlaceTree(tile, r);
 			}
-		} while (--i);
-	}
+		}
+	} while (--i);
 }
 
 /**
@@ -664,20 +664,20 @@ void GenerateTrees()
 
 	switch (_settings_game.game_creation.tree_placer) {
 		case TreePlacer::Original:
-			i = _settings_game.game_creation.landscape == LandscapeType::Arctic ? 15 : 6;
+			i = 15;
 			break;
 		case TreePlacer::Improved:
 		case TreePlacer::Perfect:
-			i = _settings_game.game_creation.landscape == LandscapeType::Arctic ?  4 : 2;
+			i = 4;
 			break;
 		default:
 			NOT_REACHED();
 	}
 
 	total = Map::ScaleBySize(DEFAULT_TREE_STEPS);
-	if (_settings_game.game_creation.landscape == LandscapeType::Tropic) total += Map::ScaleBySize(DEFAULT_RAINFOREST_TREE_STEPS);
+	total += Map::ScaleBySize(DEFAULT_RAINFOREST_TREE_STEPS);
 	total *= i;
-	uint num_groups = (_settings_game.game_creation.landscape != LandscapeType::Toyland) ? Map::ScaleBySize(GB(Random(), 0, 5) + 25) : 0;
+	uint num_groups = Map::ScaleBySize(GB(Random(), 0, 5) + 25);
 
 	if (_settings_game.game_creation.tree_placer != TreePlacer::Perfect) {
 		total += num_groups * DEFAULT_TREE_STEPS;
@@ -749,7 +749,7 @@ struct CmdPlantTreeHelper {
 
 				TreeType treetype = tree_to_plant;
 				/* Be a bit picky about which trees go where. */
-				if (_settings_game.game_creation.landscape == LandscapeType::Tropic && treetype != TREE_INVALID && (
+				if (GetTileLandscape(tile) == LandscapeType::Tropic && treetype != TREE_INVALID && (
 						/* No cacti outside the desert */
 						(treetype == TREE_CACTUS && GetTropicZone(tile) != TropicZone::Desert) ||
 						/* No rain forest trees outside the rainforest, except in the editor mode where it makes those tiles rainforest tile */
@@ -759,7 +759,7 @@ struct CmdPlantTreeHelper {
 					this->msg = STR_ERROR_TREE_WRONG_TERRAIN_FOR_TREE_TYPE;
 					break;
 				}
-				if (_settings_game.game_creation.landscape == LandscapeType::Arctic && treetype < TREE_SUB_ARCTIC) {
+				if (GetTileLandscape(tile) == LandscapeType::Arctic && treetype < TREE_SUB_ARCTIC) {
 					if (!IsTileZBelow(tile, LowestTreePlacementSnowLine())) {
 						this->msg = STR_ERROR_TREE_WRONG_TERRAIN_FOR_TREE_TYPE;
 						break;
@@ -809,7 +809,7 @@ struct CmdPlantTreeHelper {
 					if (treetype == TREE_INVALID) {
 						treetype = GetRandomTreeType(tile, GB(Random(), 24, 8));
 						if (treetype == TREE_INVALID) {
-							if (_settings_game.construction.trees_around_snow_line_enabled && _settings_game.game_creation.landscape == LandscapeType::Arctic) {
+							if (_settings_game.construction.trees_around_snow_line_enabled && GetTileLandscape(tile) == LandscapeType::Arctic) {
 								if (IsTileZBelow(tile, LowestTreePlacementSnowLine())) {
 									treetype = (TreeType)(GB(Random(), 24, 8) * TREE_COUNT_TEMPERATE / 256 + TREE_TEMPERATE);
 								} else {
@@ -847,7 +847,7 @@ struct CmdPlantTreeHelper {
 
 bool CanPlantSpecificTreeTypeOnTile(TileIndex tile, TreeType tree_type)
 {
-	if (_settings_game.game_creation.landscape == LandscapeType::Arctic || _settings_game.game_creation.landscape == LandscapeType::Tropic) {
+	if (GetTileLandscape(tile) == LandscapeType::Arctic || GetTileLandscape(tile) == LandscapeType::Tropic) {
 		/* Perform snowline, and tropic-zone related checks. */
 		CmdPlantTreeHelper helper({}, nullptr);
 		helper.PlantTrees(tile, tree_type, 1);
@@ -1245,7 +1245,7 @@ static void TileLoopTreesAlps(TileIndex tile)
 static bool TreesOnTileCanSpread(TileIndex tile)
 {
 	/* Desert and rainforest trees need special handling. */
-	if (_settings_game.game_creation.landscape == LandscapeType::Tropic) {
+	if (GetTileLandscape(tile) == LandscapeType::Tropic) {
 		switch (GetTropicZone(tile)) {
 			case TropicZone::Desert:
 				/* Cacti never spread. */
@@ -1262,7 +1262,7 @@ static bool TreesOnTileCanSpread(TileIndex tile)
 
 static bool IsTemperateTreeOnSnow(TileIndex tile)
 {
-	if (_settings_game.game_creation.landscape == LandscapeType::Arctic && IsInsideMM(GetTreeType(tile), TREE_TEMPERATE, TREE_SUB_ARCTIC)) {
+	if (GetTileLandscape(tile) == LandscapeType::Arctic && IsInsideMM(GetTreeType(tile), TREE_TEMPERATE, TREE_SUB_ARCTIC)) {
 		TreeGround ground = GetTreeGround(tile);
 		if (ground == TreeGround::SnowOrDesert || ground == TreeGround::RoughSnow) return true;
 	}
@@ -1275,7 +1275,7 @@ static void TileLoop_Trees(TileIndex tile)
 	if (GetTreeGround(tile) == TreeGround::Shore) {
 		TileLoop_Water(tile);
 	} else {
-		switch (_settings_game.game_creation.landscape) {
+		switch (GetTileLandscape(tile)) {
 			case LandscapeType::Tropic: TileLoopTreesDesert(tile); break;
 			case LandscapeType::Arctic: TileLoopTreesAlps(tile);   break;
 			default: break;
@@ -1316,7 +1316,7 @@ static void TileLoop_Trees(TileIndex tile)
 
 	switch (GetTreeGrowth(tile)) {
 		case TreeGrowthStage::Grown: // regular sized tree
-			if (_settings_game.game_creation.landscape == LandscapeType::Tropic &&
+			if (GetTileLandscape(tile) == LandscapeType::Tropic &&
 					GetTreeType(tile) != TREE_CACTUS &&
 					GetTropicZone(tile) == TropicZone::Desert) {
 				AddTreeGrowth(tile, 1);
@@ -1347,9 +1347,9 @@ static void TileLoop_Trees(TileIndex tile)
 						if (!TreesOnTileCanSpread(tile)) break;
 
 						if (_settings_game.game_creation.tree_placer == TreePlacer::Perfect &&
-							((_settings_game.game_creation.landscape != LandscapeType::Tropic && GetTileZ(tile) <= GetSparseTreeRange()) ||
+							((GetTileLandscape(tile) != LandscapeType::Tropic && GetTileZ(tile) <= GetSparseTreeRange()) ||
 								(GetTreeType(tile) == TREE_CACTUS) ||
-								(_settings_game.game_creation.landscape == LandscapeType::Arctic && GetTileZ(tile) >= HighestTreePlacementSnowLine() + _settings_game.construction.trees_around_snow_line_range / 3))) {
+								(GetTileLandscape(tile) == LandscapeType::Arctic && GetTileZ(tile) >= HighestTreePlacementSnowLine() + _settings_game.construction.trees_around_snow_line_range / 3))) {
 							/* On lower levels we spread more randomly to not bunch up. */
 							if (GetTreeType(tile) != TREE_CACTUS || (RandomRange(100) < 50)) {
 								PlantTreeAtSameHeight(tile);
@@ -1363,7 +1363,7 @@ static void TileLoop_Trees(TileIndex tile)
 							if (!CanPlantTreesOnTile(tile, false)) return;
 
 							/* Don't spread temperate trees uphill if above lower snow line in arctic */
-							if (_settings_game.game_creation.landscape == LandscapeType::Arctic && IsInsideMM(tree_type, TREE_TEMPERATE, TREE_SUB_ARCTIC)) {
+							if (GetTileLandscape(tile) == LandscapeType::Arctic && IsInsideMM(tree_type, TREE_TEMPERATE, TREE_SUB_ARCTIC)) {
 								if (TileHeight(tile) >= LowestTreePlacementSnowLine()) {
 									const int new_z = GetTileZ(tile);
 									if (new_z >= LowestTreePlacementSnowLine() && new_z > GetTileZ(old_tile)) return;
@@ -1405,7 +1405,7 @@ static void TileLoop_Trees(TileIndex tile)
 						break;
 					}
 					default: // snow or desert
-						if (_settings_game.game_creation.landscape == LandscapeType::Tropic) {
+						if (GetTileLandscape(tile) == LandscapeType::Tropic) {
 							MakeClear(tile, ClearGround::Desert, GetTreeDensity(tile));
 						} else {
 							uint density = GetTreeDensity(tile);
@@ -1472,10 +1472,8 @@ void OnTick_Trees()
 	if (skip < 16 && (_tick_counter & (16 / skip - 1)) != 0) return;
 
 	/* place a tree at a random rainforest spot */
-	if (_settings_game.game_creation.landscape == LandscapeType::Tropic) {
-		for (uint c = Map::ScaleBySize(1); c > 0; c--) {
-			PlantRandomTree(true);
-		}
+	for (uint c = Map::ScaleBySize(1); c > 0; c--) {
+		PlantRandomTree(true);
 	}
 
 	if (_settings_game.construction.extra_tree_placement == ETP_SPREAD_RAINFOREST) return;
@@ -1488,7 +1486,7 @@ void OnTick_Trees()
 
 void UpdateTreeTypeRange()
 {
-	_current_tree_type_range = _tree_range_by_landscape[to_underlying(_settings_game.game_creation.landscape)];
+	_current_tree_type_range = _tree_range_by_landscape[to_underlying(LandscapeType::Arctic)];
 	_current_tree_type_mask = TreeTypes{GetBitMaskSC<TreeTypes::BaseType>(_current_tree_type_range.base, _current_tree_type_range.count)};
 }
 

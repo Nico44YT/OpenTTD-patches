@@ -144,6 +144,7 @@ public:
 			Debug(misc, LANDINFOD_LEVEL, "m6     = {:#x}", _me[tile].m6);
 			Debug(misc, LANDINFOD_LEVEL, "m7     = {:#x}", _me[tile].m7);
 			Debug(misc, LANDINFOD_LEVEL, "m8     = {:#x}", _me[tile].m8);
+			Debug(misc, LANDINFOD_LEVEL, "biome  = {:#x}", _me[tile].biome);
 
 			PrintWaterRegionDebugInfo(tile);
 		}
@@ -289,6 +290,22 @@ public:
 		if (td.town_can_upgrade.has_value()) {
 			this->landinfo_data.push_back(GetString(td.town_can_upgrade.value() ? STR_LAND_AREA_INFORMATION_TOWN_CAN_UPGRADE : STR_LAND_AREA_INFORMATION_TOWN_CANNOT_UPGRADE));
 		}
+
+		/* Tile landscape type */
+		StringID landscape_type;
+		switch (GetTileLandscape(this->tile)) {
+			case LandscapeType::Temperate:
+				landscape_type = STR_CLIMATE_TEMPERATE_LANDSCAPE;
+				break;
+			case LandscapeType::Arctic:
+				landscape_type = STR_CLIMATE_SUB_ARCTIC_LANDSCAPE;
+				break;
+			case LandscapeType::Tropic:
+				landscape_type = STR_CLIMATE_SUB_TROPICAL_LANDSCAPE;
+				break;
+			default: NOT_REACHED();
+		}
+		this->landinfo_data.push_back(GetString(landscape_type));
 
 		/* NewGRF name */
 		if (td.grf.has_value()) {

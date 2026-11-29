@@ -2839,7 +2839,7 @@ struct IndustryCargoesWindow : public Window {
 	 */
 	uint CountHouseCargoTypes() const
 	{
-		HouseZones climate_mask = GetClimateMaskForLandscape();
+		HouseZones climate_mask = GetClimateMaskForLandscape(LandscapeType::Temperate);
 
 		ChainField::town_accepts.Reset();
 		ChainField::town_produces.Reset();

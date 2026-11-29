@@ -566,13 +566,13 @@ static ChangeInfoResult IndustriesChangeInfo(uint first, uint last, int prop, co
 				for (uint8_t j = 0; j < 3; j++) indsp->conflicting[j] = buf.ReadByte();
 				break;
 
-			case 0x17: // Probability in random game
-				indsp->appear_creation[to_underlying(_settings_game.game_creation.landscape)] = buf.ReadByte();
-				break;
-
-			case 0x18: // Probability during gameplay
-				indsp->appear_ingame[to_underlying(_settings_game.game_creation.landscape)] = buf.ReadByte();
-				break;
+			//case 0x17: // Probability in random game
+			//	indsp->appear_creation[to_underlying(GetTileLandscape(it.t.x))] = buf.ReadByte();
+			//	break;
+			//
+			//case 0x18: // Probability during gameplay
+			//	indsp->appear_ingame[to_underlying(_settings_game.game_creation.landscape)] = buf.ReadByte();
+			//	break;
 
 			case 0x19: // Map colour
 				indsp->map_colour = PixelColour{buf.ReadByte()};

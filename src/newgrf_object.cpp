@@ -79,7 +79,7 @@ size_t ObjectSpec::Count()
  */
 bool ObjectSpec::IsEverAvailable() const
 {
-	return this->IsEnabled() && this->climate.Test(_settings_game.game_creation.landscape) &&
+	return this->IsEnabled() && this->climate.Test(LandscapeType::Temperate) &&
 			!this->flags.Test((_game_mode != GameMode::Editor && !_generating_world) ? ObjectFlag::OnlyInScenedit : ObjectFlag::OnlyInGame);
 }
 
@@ -475,7 +475,7 @@ void DrawObjectLandscapeGround(TileInfo *ti)
 				break;
 
 			case OBJECT_GROUND_SNOW_DESERT:
-				DrawGroundSprite(GetSpriteIDForSnowDesert(ti->tileh, GetObjectGroundDensity(ti->tile)), PAL_NONE);
+				DrawGroundSprite(GetSpriteIDForSnowDesert(GetTileLandscape(ti->tile), ti->tileh, GetObjectGroundDensity(ti->tile)), PAL_NONE);
 				break;
 
 			case OBJECT_GROUND_SHORE:

@@ -3238,6 +3238,7 @@ STR_LANG_AREA_INFORMATION_ROAD_SPEED_LIMIT                      :{BLACK}Road spe
 STR_LANG_AREA_INFORMATION_TRAM_SPEED_LIMIT                      :{BLACK}Tram speed limit: {LTBLUE}{VELOCITY}
 STR_LAND_AREA_INFORMATION_TOWN_CAN_UPGRADE                      :{BLACK}Town can upgrade: {LTBLUE}Yes
 STR_LAND_AREA_INFORMATION_TOWN_CANNOT_UPGRADE                   :{BLACK}Town can upgrade: {LTBLUE}No
+STR_LAND_AREA_INFORMATION_LANDSCAPE_TYPE                        :{BLACK}Landscape Type: {LTBLUE}{STRING}
 
 # Description of land area of different tiles
 STR_LAI_CLEAR_DESCRIPTION_ROCKS                                 :Rocks

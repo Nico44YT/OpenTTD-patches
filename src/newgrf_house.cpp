@@ -504,7 +504,7 @@ uint32_t HouseScopeResolver::OtherHouseIDVariable(uint32_t parameter, F func) co
 		case 0x42: return FindFirstBit((HouseSpec::Get(this->house_id)->building_availability & HZ_ZONE_ALL).base()); // first available
 
 		/* Terrain type */
-		case 0x43: return (_settings_game.game_creation.landscape == LandscapeType::Arctic && ((HouseSpec::Get(house_id)->building_availability & HouseZones{HouseZone::ClimateSubarcticAboveSnow, HouseZone::ClimateSubarcticBelowSnow}) == HouseZones{HouseZone::ClimateSubarcticAboveSnow})) ? 4 : 0;
+		case 0x43: return (LandscapeType::Temperate == LandscapeType::Arctic && ((HouseSpec::Get(house_id)->building_availability & HouseZones{HouseZone::ClimateSubarcticAboveSnow, HouseZone::ClimateSubarcticBelowSnow}) == HouseZones{HouseZone::ClimateSubarcticAboveSnow})) ? 4 : 0;
 
 		/* Number of this type of building on the map. */
 		case 0x44: return 0;

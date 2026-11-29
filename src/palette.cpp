@@ -240,8 +240,8 @@ void DoPaletteAnimations();
 
 void GfxInitPalettes()
 {
-	MemCpyT<Colour>(_water_palette, (_settings_game.game_creation.landscape == LandscapeType::Toyland) ? _extra_palette_values.dark_water_toyland : _extra_palette_values.dark_water, 5);
-	const Colour *s = (_settings_game.game_creation.landscape == LandscapeType::Toyland) ? _extra_palette_values.glitter_water_toyland : _extra_palette_values.glitter_water;
+	MemCpyT<Colour>(_water_palette, _extra_palette_values.dark_water, 5);
+	const Colour *s = _extra_palette_values.glitter_water;
 	for (int i = 0; i < 5; i++) {
 		_water_palette[i + 5] = s[i * 3];
 	}
@@ -335,7 +335,7 @@ void DoPaletteAnimations()
 	}
 
 	/* Dark blue water */
-	s = (_settings_game.game_creation.landscape == LandscapeType::Toyland) ? ev->dark_water_toyland : ev->dark_water;
+	s = ev->dark_water;
 	j = EXTR(320, EPV_CYCLES_DARK_WATER);
 	for (uint i = 0; i != EPV_CYCLES_DARK_WATER; i++) {
 		*palette_pos++ = s[j];
@@ -344,7 +344,7 @@ void DoPaletteAnimations()
 	}
 
 	/* Glittery water */
-	s = (_settings_game.game_creation.landscape == LandscapeType::Toyland) ? ev->glitter_water_toyland : ev->glitter_water;
+	s = ev->glitter_water;
 	j = EXTR(128, EPV_CYCLES_GLITTER_WATER);
 	for (uint i = 0; i != EPV_CYCLES_GLITTER_WATER / 3; i++) {
 		*palette_pos++ = s[j];

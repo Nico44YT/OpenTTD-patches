@@ -152,7 +152,7 @@ Engine::Engine(EngineID index, VehicleType type, uint16_t local_id) : Engine::Po
  */
 bool Engine::IsEnabled() const
 {
-	return this->info.string_id != STR_NEWGRF_INVALID_ENGINE && this->info.climates.Test(_settings_game.game_creation.landscape);
+	return this->info.string_id != STR_NEWGRF_INVALID_ENGINE;
 }
 
 /**
@@ -765,7 +765,7 @@ void SetYearEngineAgingStops()
 		const EngineInfo *ei = &e->info;
 
 		/* Exclude certain engines */
-		if (!ei->climates.Test(_settings_game.game_creation.landscape)) continue;
+		//if (!ei->climates.Test(_settings_game.game_creation.landscape)) continue;
 		if (e->type == VehicleType::Train && e->VehInfo<RailVehicleInfo>().railveh_type == RailVehicleType::Wagon) continue;
 
 		/* Base year ending date on half the model life */
@@ -857,10 +857,10 @@ void StartupOneEngine(Engine *e, const CalTime::YearMonthDay &aging_ymd, const C
 	}
 
 	/* prevent certain engines from ever appearing. */
-	if (!ei->climates.Test(_settings_game.game_creation.landscape)) {
-		e->flags.Set(EngineFlag::Available);
-		e->company_avail = CompanyMask{};
-	}
+	//if (!ei->climates.Test(_settings_game.game_creation.landscape)) {
+	//	e->flags.Set(EngineFlag::Available);
+	//	e->company_avail = CompanyMask{};
+	//}
 }
 
 /**

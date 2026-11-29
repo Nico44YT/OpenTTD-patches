@@ -413,7 +413,7 @@ void GamelogMode()
 	if (lc == nullptr) return;
 
 	lc->mode.mode      = _game_mode;
-	lc->mode.landscape = _settings_game.game_creation.landscape;
+	//lc->mode.landscape = _settings_game.game_creation.landscape;
 }
 
 /**
@@ -484,7 +484,7 @@ void GamelogTestMode()
 		}
 	}
 
-	if (mode == nullptr || mode->mode.mode != _game_mode || mode->mode.landscape != _settings_game.game_creation.landscape) GamelogMode();
+	if (mode == nullptr || mode->mode.mode != _game_mode) GamelogMode();
 }
 
 

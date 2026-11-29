@@ -1785,7 +1785,7 @@ static const OldChunks main_chunk[] = {
 
 	OCL_VAR (  OC_UINT8,    1, &_old_diff_level ),
 
-	OCL_VAR ( OC_TTD | OC_UINT8,    1, &_settings_game.game_creation.landscape ),
+	OCL_VAR ( OC_TTD | OC_UINT8,    1, 0 ),
 	OCL_VAR ( OC_TTD | OC_UINT8,    1, &_trees_tick_ctr ),
 
 	OCL_CNULL( OC_TTD, 1 ),               ///< Custom vehicle types yes/no, no longer used
@@ -1825,9 +1825,6 @@ bool LoadTTDMain(LoadgameState &ls)
 	FixTTDMapArray();
 	FixTTDDepots();
 
-	/* Fix some general stuff */
-	if (to_underlying(_settings_game.game_creation.landscape) >= NUM_LANDSCAPE) _settings_game.game_creation.landscape = LandscapeType::Temperate;
-
 	/* Fix the game to be compatible with OpenTTD */
 	FixOldTowns();
 	FixOldVehicles(ls);
@@ -1859,7 +1856,6 @@ bool LoadTTOMain(LoadgameState &ls)
 
 	if (_settings_game.game_creation.town_name != 0) _settings_game.game_creation.town_name++;
 
-	_settings_game.game_creation.landscape = LandscapeType::Temperate;
 	_trees_tick_ctr = 0xFF;
 
 	if (!FixTTOMapArray() || !FixTTOEngines()) {

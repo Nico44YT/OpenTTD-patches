@@ -284,6 +284,7 @@ inline void MakeField(TileIndex t, uint field_type, IndustryID industry)
 	_me[t].m6 = 0;
 	_me[t].m7 = 0;
 	_me[t].m8 = 0;
+	_me[t].biome = 0;
 }
 
 /**

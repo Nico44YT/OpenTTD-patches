@@ -4364,7 +4364,7 @@ static void TileLoop_Rail(TileIndex tile)
 		return;
 	}
 
-	switch (_settings_game.game_creation.landscape) {
+	switch (GetTileLandscape(tile)) {
 		case LandscapeType::Arctic: {
 			auto [slope, z] = GetTileSlopeZ(tile);
 			bool half = false;

@@ -7,6 +7,8 @@
 
 /** @file misc.cpp Misc functions that shouldn't be here. */
 
+#include <chrono>
+
 #include "stdafx.h"
 #include "landscape.h"
 #include "news_func.h"
@@ -214,7 +216,7 @@ void InitializeGame(uint size_x, uint size_y, bool reset_date, bool reset_settin
 	InitializeVehicles();
 
 	InitNewsItemStructs();
-	InitializeLandscape();
+	InitializeLandscape(std::chrono::system_clock::now().time_since_epoch().count());
 	InitializeRailGui();
 	InitializeRoadGui();
 	InitializeAirportGui();

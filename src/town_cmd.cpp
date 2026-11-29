@@ -868,7 +868,7 @@ void AddAcceptedCargoOfHouse(TileIndex tile, HouseID house, const HouseSpec *hs,
 		if (callback != CALLBACK_FAILED) {
 			AddAcceptedCargoSetMask(accepts[0], GB(callback, 0, 4), acceptance, always_accepted);
 			AddAcceptedCargoSetMask(accepts[1], GB(callback, 4, 4), acceptance, always_accepted);
-			if (_settings_game.game_creation.landscape != LandscapeType::Temperate && HasBit(callback, 12)) {
+			if (GetTileLandscape(t->xy) != LandscapeType::Temperate && HasBit(callback, 12)) {
 				/* The 'S' bit indicates food instead of goods */
 				AddAcceptedCargoSetMask(GetCargoTypeByLabel(CT_FOOD), GB(callback, 8, 4), acceptance, always_accepted);
 			} else {
@@ -2218,7 +2218,7 @@ static void DoCreateTown(Town *t, TileIndex tile, uint32_t townnameparts, TownSi
 	_town_kdtree.Insert(t->index);
 
 	/* Set the default cargo requirement for town growth */
-	switch (_settings_game.game_creation.landscape) {
+	switch (GetTileLandscape(t->xy)) {
 		case LandscapeType::Arctic:
 			if (FindFirstCargoWithTownAcceptanceEffect(TownAcceptanceEffect::Food) != nullptr) t->goal[TownAcceptanceEffect::Food] = TOWN_GROWTH_WINTER;
 			break;
@@ -2557,9 +2557,9 @@ static TileIndex FindNearestGoodCoastalTownSpot(TileIndex tile, TownLayout layou
  * Get the HouseZones climate mask for the current landscape type.
  * @return HouseZones climate mask.
  */
-HouseZones GetClimateMaskForLandscape()
+HouseZones GetClimateMaskForLandscape(LandscapeType land)
 {
-	switch (_settings_game.game_creation.landscape) {
+	switch (land) {
 		case LandscapeType::Temperate: return HouseZone::ClimateTemperate;
 		case LandscapeType::Arctic: return {HouseZone::ClimateSubarcticAboveSnow, HouseZone::ClimateSubarcticBelowSnow};
 		case LandscapeType::Tropic: return HouseZone::ClimateSubtropic;
@@ -2956,8 +2956,8 @@ static CommandCost IsHouseTypeAllowed(HouseID house, bool above_snowline, HouseZ
 	if (!hs->enabled || hs->grf_prop.override_id != INVALID_HOUSE_ID) return CMD_ERROR;
 
 	/* Check if we can build this house in current climate. */
-	if (_settings_game.game_creation.landscape != LandscapeType::Arctic) {
-		if (!hs->building_availability.Test(HouseZone::ClimateTemperate + to_underlying(_settings_game.game_creation.landscape))) return CMD_ERROR;
+	if (LandscapeType::Temperate != LandscapeType::Arctic) {
+		if (!hs->building_availability.Test(HouseZone::ClimateTemperate + to_underlying(LandscapeType::Temperate))) return CMD_ERROR;
 	} else if (above_snowline) {
 		if (!hs->building_availability.Test(HouseZone::ClimateSubarcticAboveSnow)) return CommandCost(STR_ERROR_BUILDING_NOT_ALLOWED_ABOVE_SNOW_LINE);
 	} else {
@@ -3172,7 +3172,7 @@ static bool TryBuildTownHouse(Town *t, TileIndex tile, TownExpandModes modes)
 	/* no house allowed at all, bail out */
 	if (CanBuildHouseHere(tile, t->index, {}).Failed()) return false;
 
-	bool above_snowline = _settings_game.game_creation.landscape == LandscapeType::Arctic && IsTileMaxZAbove(tile, HighestSnowLine());
+	bool above_snowline = GetTileLandscape(tile) == LandscapeType::Arctic && IsTileMaxZAbove(tile, HighestSnowLine());
 	HouseZone zone = GetTownRadiusGroup(t, tile);
 
 	/* bits 0-4 are used

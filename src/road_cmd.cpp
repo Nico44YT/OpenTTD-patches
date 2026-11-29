@@ -2004,10 +2004,10 @@ uint GetRoadSpriteOffset(Slope slope, RoadBits bits)
  * @param roadside What sort of road this is
  * @return True if snow/desert road sprites should be used.
  */
-static bool DrawRoadAsSnowOrDesert(bool snow_or_desert, Roadside roadside)
+static bool DrawRoadAsSnowOrDesert(TileIndex tile, bool snow_or_desert, Roadside roadside)
 {
 	return (snow_or_desert &&
-			!(_settings_game.game_creation.landscape == LandscapeType::Tropic && HasGrfMiscBit(GrfMiscBit::DesertPavedRoads) &&
+			!(GetTileLandscape(tile) == LandscapeType::Tropic && HasGrfMiscBit(GrfMiscBit::DesertPavedRoads) &&
 				roadside != Roadside::Barren && roadside != Roadside::Grass && roadside != Roadside::GrassRoadWorks));
 }
 
@@ -2211,7 +2211,7 @@ static SpriteID GetRoadGroundSprite(const TileInfo *ti, Roadside roadside, const
 {
 	/* Draw bare ground sprite if no road or road uses overlay system. */
 	if (rti == nullptr || rti->UsesOverlay()) {
-		if (DrawRoadAsSnowOrDesert(snow_or_desert, roadside)) {
+		if (DrawRoadAsSnowOrDesert(ti->tile, snow_or_desert, roadside)) {
 			return SPR_FLAT_SNOW_DESERT_TILE + SlopeToSpriteOffset(ti->tileh);
 		}
 
@@ -2230,7 +2230,7 @@ static SpriteID GetRoadGroundSprite(const TileInfo *ti, Roadside roadside, const
 	}
 	/* Draw original road base sprite */
 	SpriteID image = SPR_ROAD_Y + offset;
-	if (DrawRoadAsSnowOrDesert(snow_or_desert, roadside)) {
+	if (DrawRoadAsSnowOrDesert(ti->tile, snow_or_desert, roadside)) {
 		image += NUM_SLOPES;
 	} else {
 		switch (roadside) {
@@ -2388,7 +2388,7 @@ static void DrawTile_Road(TileInfo *ti, DrawTileProcParams params)
 				SpriteID image = SPR_ROAD_Y + to_underlying(axis);
 
 				Roadside roadside = GetRoadside(ti->tile);
-				if (DrawRoadAsSnowOrDesert(IsOnSnowOrDesert(ti->tile), roadside)) {
+				if (DrawRoadAsSnowOrDesert(ti->tile, IsOnSnowOrDesert(ti->tile), roadside)) {
 					image += NUM_SLOPES;
 				} else {
 					switch (roadside) {
@@ -2411,7 +2411,7 @@ static void DrawTile_Road(TileInfo *ti, DrawTileProcParams params)
 				if (IsCrossingBarred(ti->tile)) image += 2;
 
 				Roadside roadside = GetRoadside(ti->tile);
-				if (DrawRoadAsSnowOrDesert(IsOnSnowOrDesert(ti->tile), roadside)) {
+				if (DrawRoadAsSnowOrDesert(ti->tile, IsOnSnowOrDesert(ti->tile), roadside)) {
 					image += 8;
 				} else {
 					switch (roadside) {
@@ -2674,7 +2674,7 @@ static_assert(lengthof(_town_road_types_2) == NUM_HOUSE_ZONES);
 /** @copydoc TileLoopProc */
 static void TileLoop_Road(TileIndex tile)
 {
-	switch (_settings_game.game_creation.landscape) {
+	switch (GetTileLandscape(tile)) {
 		case LandscapeType::Arctic: {
 			const int snowline = GetSnowLine();
 			int tile_z = TileHeight(tile);
@@ -2730,7 +2730,7 @@ static void TileLoop_Road(TileIndex tile)
 
 		{
 			/* Adjust road ground type depending on 'grp' (grp is the distance to the center) */
-			const Roadside *new_rs = (_settings_game.game_creation.landscape == LandscapeType::Toyland) ? _town_road_types_2[to_underlying(grp)] : _town_road_types[to_underlying(grp)];
+			const Roadside *new_rs = (GetTileLandscape(tile) == LandscapeType::Toyland) ? _town_road_types_2[to_underlying(grp)] : _town_road_types[to_underlying(grp)];
 			Roadside cur_rs = GetRoadside(tile);
 
 			/* We have our desired type, do nothing */

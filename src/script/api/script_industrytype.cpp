@@ -46,7 +46,7 @@
 {
 	if (!IsValidIndustryType(industry_type)) return false;
 
-	if (_settings_game.game_creation.landscape != LandscapeType::Temperate) return true;
+	//if (_settings_game.game_creation.landscape != LandscapeType::Temperate) return true;
 	return !::GetIndustrySpec(industry_type)->behaviour.Test(IndustryBehaviour::DontIncrProd);
 }
 

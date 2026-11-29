@@ -34,6 +34,7 @@
 #include "table/sprites.h"
 
 #include "safeguards.h"
+#include "core/backup_type.hpp"
 
 #include "table/landscape_sprite.h"
 
@@ -233,12 +234,13 @@ static void LoadSpriteTables()
 	 * This overwrites some of the temperate sprites, such as foundations
 	 * and the ground sprites.
 	 */
-	if (_settings_game.game_creation.landscape != LandscapeType::Temperate) {
+	for (LandscapeType land : enabled_landscapes) {
+		if (land == LandscapeType::Temperate) continue;
 		LoadGrfFileIndexed(
-			used_set->files[to_underlying(GraphicsFileType::Arctic) + to_underlying(_settings_game.game_creation.landscape) - 1].filename,
-			_landscape_spriteindexes[to_underlying(_settings_game.game_creation.landscape) - 1],
-			PaletteType::DOS != used_set->palette
-		);
+						used_set->files[to_underlying(GraphicsFileType::Arctic) + to_underlying(land) - 1].filename,
+						_landscape_spriteindexes[to_underlying(land) - 1],
+						PaletteType::DOS != used_set->palette
+					);
 	}
 
 	LoadGrfFile("innerhighlight.grf", SPR_ZONING_INNER_HIGHLIGHT_BASE, false);
@@ -388,20 +390,20 @@ void CheckBlitter()
 
 #if !defined(DEDICATED)
 /* multi can be density, field type, ... */
-static SpriteID GetSpriteIDForClearGround(const ClearGround cg, const Slope slope, const uint multi)
+static SpriteID GetSpriteIDForClearGround(LandscapeType land, const ClearGround cg, const Slope slope, const uint multi)
 {
 	switch (cg) {
 		case ClearGround::Grass:
-			return GetSpriteIDForClearLand(slope, (uint8_t)multi);
+			return GetSpriteIDForClearLand(land, slope, (uint8_t)multi);
 		case ClearGround::Rough:
-			return GetSpriteIDForRoughLand(slope, multi);
+			return GetSpriteIDForRoughLand(land, slope, multi);
 		case ClearGround::Rocks:
-			return GetSpriteIDForRocks(slope, multi);
+			return GetSpriteIDForRocks(land, slope, multi);
 		case ClearGround::Fields:
-			return GetSpriteIDForFields(slope, multi);
+			return GetSpriteIDForFields(land, slope, multi);
 		case ClearGround::Snow:
 		case ClearGround::Desert:
-			return GetSpriteIDForSnowDesert(slope, multi);
+			return GetSpriteIDForSnowDesert(land, slope, multi);
 		default: NOT_REACHED();
 	}
 }
@@ -438,20 +440,22 @@ void GfxDetermineMainColours()
 	for (uint s = 0; s <= SLOPE_ELEVATED; s++) {
 		for (uint cg = 0; cg < 6; cg++) {
 			for (uint m = multi[cg].min; m <= multi[cg].max; m++) {
-				_vp_map_vegetation_clear_colours[s][cg][m] = GetSpriteMainColour(GetSpriteIDForClearGround((ClearGround) cg, (Slope) s, m), PAL_NONE);
+				_vp_map_vegetation_clear_colours[s][cg][m] = GetSpriteMainColour(GetSpriteIDForClearGround(LandscapeType::Temperate, (ClearGround) cg, (Slope) s, m), PAL_NONE);
 			}
 		}
 	}
 
 	/* Trees. */
 	extern uint32_t _vp_map_vegetation_tree_colours[16][5][MAX_TREE_COUNT_BY_LANDSCAPE];
-	const TreeTypeRange tree_range  = _tree_range_by_landscape[to_underlying(_settings_game.game_creation.landscape)];
-	for (uint tg = 0; tg < 5; tg++) {
-		for (uint i = tree_range.base; i < (uint)(tree_range.base + tree_range.count); i++) {
-			_vp_map_vegetation_tree_colours[0][tg][i - tree_range.base] = GetSpriteMainColour(_tree_sprites[i].sprite, _tree_sprites[i].pal);
-		}
-		for (uint i = tree_range.count; i < MAX_TREE_COUNT_BY_LANDSCAPE; i++) {
-			_vp_map_vegetation_tree_colours[0][tg][i] = _vp_map_vegetation_tree_colours[0][tg][i - tree_range.count];
+	for (LandscapeType land : enabled_landscapes) {
+		const TreeTypeRange tree_range  = _tree_range_by_landscape[to_underlying(land)];
+		for (uint tg = 0; tg < 5; tg++) {
+			for (uint i = tree_range.base; i < (uint)(tree_range.base + tree_range.count); i++) {
+				_vp_map_vegetation_tree_colours[0][tg][i - tree_range.base] = GetSpriteMainColour(_tree_sprites[i].sprite, _tree_sprites[i].pal);
+			}
+			for (uint i = tree_range.count; i < MAX_TREE_COUNT_BY_LANDSCAPE; i++) {
+				_vp_map_vegetation_tree_colours[0][tg][i] = _vp_map_vegetation_tree_colours[0][tg][i - tree_range.count];
+			}
 		}
 	}
 	for (int s = 1; s <= SLOPE_ELEVATED; ++s) {
@@ -473,7 +477,7 @@ void GfxDetermineMainColours()
 /** Initialise and load all the sprites. */
 void GfxLoadSprites()
 {
-	Debug(sprite, 2, "Loading sprite set {}", _settings_game.game_creation.landscape);
+	Debug(sprite, 2, "Loading sprite set");
 
 	_grf_bug_too_many_strings = false;
 
@@ -491,7 +495,7 @@ void GfxLoadSprites()
 
 	UpdateCursorSize();
 
-	Debug(sprite, 2, "Completed loading sprite set {}", _settings_game.game_creation.landscape);
+	Debug(sprite, 2, "Completed loading sprite set");
 }
 
 /* instantiate here, because unique_ptr needs a complete type */

@@ -1088,7 +1088,7 @@ struct ScenarioEditorLandscapeGenerationWindow : Window {
 	void SetButtonStates()
 	{
 		NWidgetStacked *show_desert = this->GetWidget<NWidgetStacked>(WID_ETT_SHOW_PLACE_DESERT);
-		show_desert->SetDisplayedPlane(_settings_game.game_creation.landscape == LandscapeType::Tropic ? 0 : SZSP_NONE);
+		show_desert->SetDisplayedPlane(LandscapeType::Temperate == LandscapeType::Tropic ? 0 : SZSP_NONE);
 	}
 
 	/**

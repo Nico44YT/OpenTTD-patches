@@ -330,7 +330,7 @@ void ObjectOverrideManager::SetEntitySpec(ObjectSpec &&spec)
  */
 uint32_t GetTerrainType(TileIndex tile, TileContext context)
 {
-	switch (_settings_game.game_creation.landscape) {
+	switch (GetTileLandscape(tile)) {
 		case LandscapeType::Tropic: return to_underlying(GetTropicZone(tile));
 		case LandscapeType::Arctic: {
 			bool has_snow;

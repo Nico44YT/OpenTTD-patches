@@ -172,7 +172,7 @@ void SetupTileLoopCounts();
 void RunTileLoop(bool apply_day_length = false);
 void RunAuxiliaryTileLoop();
 
-void InitializeLandscape();
+void InitializeLandscape(uint32_t seed);
 bool GenerateLandscape(uint8_t mode);
 
 #endif /* LANDSCAPE_H */

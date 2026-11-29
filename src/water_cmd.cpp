@@ -560,7 +560,7 @@ CommandCost CmdBuildCanal(DoCommandFlags flags, TileIndex tile, TileIndex start_
 			switch (wc) {
 				case WaterClass::River:
 					MakeRiver(current_tile, Random());
-					if (_game_mode == GameMode::Editor && _settings_game.game_creation.landscape == LandscapeType::Tropic) {
+					if (_game_mode == GameMode::Editor && GetTileLandscape(current_tile) == LandscapeType::Tropic) {
 						IterateCurvedCircularTileArea(current_tile, _settings_game.game_creation.river_tropics_width, RiverModifyDesertZone, nullptr);
 					}
 					break;

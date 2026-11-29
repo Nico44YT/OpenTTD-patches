@@ -34,7 +34,7 @@
 
 /* static */ ScriptGame::LandscapeType ScriptGame::GetLandscape()
 {
-	return (ScriptGame::LandscapeType)_settings_game.game_creation.landscape;
+	return (ScriptGame::LandscapeType)::LandscapeType::Temperate;
 }
 
 /* static */ bool ScriptGame::IsMultiplayer()

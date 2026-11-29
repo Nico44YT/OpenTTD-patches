@@ -400,7 +400,7 @@ static StringID GenerateStationName(Station *st, TileIndex tile, StationNaming n
 				CountMapSquareAround(tile, CMSATree) >= 8 ||
 				CountMapSquareAround(tile, IsTileForestIndustry) >= 2)
 			) {
-		return _settings_game.game_creation.landscape == LandscapeType::Tropic ? STR_SV_STNAME_FOREST : STR_SV_STNAME_WOODS;
+		return GetTileLandscape(tile) == LandscapeType::Tropic ? STR_SV_STNAME_FOREST : STR_SV_STNAME_WOODS;
 	}
 
 	/* check elevation compared to town */
@@ -3523,7 +3523,7 @@ bool SplitGroundSpriteForOverlay(const TileInfo *ti, SpriteID *ground, RailTrack
 
 	if (ti != nullptr) {
 		/* Decide snow/desert from tile */
-		switch (_settings_game.game_creation.landscape) {
+		switch (GetTileLandscape(ti->tile)) {
 			case LandscapeType::Arctic:
 				snow_desert = (uint)ti->z > GetSnowLine() * TILE_HEIGHT;
 				break;
@@ -4106,7 +4106,7 @@ static void TileLoop_Station(TileIndex tile)
 			break;
 
 		case StationType::RoadWaypoint: {
-			switch (_settings_game.game_creation.landscape) {
+			switch (GetTileLandscape(tile)) {
 				case LandscapeType::Arctic:
 					if (IsRoadWaypointOnSnowOrDesert(tile) != (GetTileZ(tile) > GetSnowLine())) {
 						ToggleRoadWaypointOnSnowOrDesert(tile);
@@ -5470,7 +5470,7 @@ static void ChangeTileOwner_Station(TileIndex tile, Owner old_owner, Owner new_o
 			if (IsRoadWaypoint(tile)) {
 				Command<Commands::RemoveFromRoadWaypoint>::Do({DoCommandFlag::Execute, DoCommandFlag::Bankrupt}, tile, tile);
 			} else {
-				Command<Commands::RemoveRoadStop>::Do({DoCommandFlag::Execute, DoCommandFlag::Bankrupt}, tile, 1, 1, GetRoadStopType(GetStationType(tile)), false);
+				Command<Commands::RemoveRoadStop>::Do({DoCommandFlag::Execute, DoCommandFlag::Bankrupt}, tile, 1, 1, GetRoadStopType(tile), false);
 			}
 			assert_tile(IsTileType(tile, TileType::Road), tile);
 			/* Change owner of tile and all roadtypes */

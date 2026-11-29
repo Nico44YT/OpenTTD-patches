@@ -491,7 +491,7 @@ bool GetGlobalVariable(uint8_t param, uint32_t *value, const GRFFile *grffile)
 		}
 
 		case 0x03: // current climate, 0=temp, 1=arctic, 2=trop, 3=toyland
-			*value = to_underlying(_settings_game.game_creation.landscape);
+			*value = to_underlying(LandscapeType::Temperate);
 			return true;
 
 		case 0x06: // road traffic side, bit 4 clear=left, set=right
@@ -577,7 +577,7 @@ bool GetGlobalVariable(uint8_t param, uint32_t *value, const GRFFile *grffile)
 
 		case 0x20: { // snow line height
 			uint8_t snowline = GetSnowLine();
-			if (_settings_game.game_creation.landscape == LandscapeType::Arctic && snowline <= _settings_game.construction.map_height_limit) {
+			if (snowline <= _settings_game.construction.map_height_limit) {
 				*value = Clamp(snowline * (grffile->grf_version >= 8 ? 1 : TILE_HEIGHT), 0, 0xFE);
 			} else {
 				/* No snow */

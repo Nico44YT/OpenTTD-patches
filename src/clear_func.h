@@ -17,10 +17,10 @@ void DrawRoughLandTile(const TileInfo *ti);
 void DrawClearLandTile(const TileInfo *ti, uint8_t density);
 void GenerateRocks(TileIndex tile, uint32_t count);
 
-SpriteID GetSpriteIDForClearLand(const Slope slope, uint8_t density);
-SpriteID GetSpriteIDForRoughLand(const Slope slope, const uint rough_index);
-SpriteID GetSpriteIDForRocks(const Slope slope, const uint tile_hash);
-SpriteID GetSpriteIDForFields(const Slope slope, const uint field_type);
-SpriteID GetSpriteIDForSnowDesert(const Slope slope, const uint density);
+SpriteID GetSpriteIDForClearLand(LandscapeType landscape, const Slope slope, uint8_t density);
+SpriteID GetSpriteIDForRoughLand(LandscapeType landscape, const Slope slope, const uint rough_index);
+SpriteID GetSpriteIDForRocks(LandscapeType landscape, const Slope slope, const uint tile_hash);
+SpriteID GetSpriteIDForFields(LandscapeType landscape, const Slope slope, const uint field_type);
+SpriteID GetSpriteIDForSnowDesert(LandscapeType landscape, const Slope slope, const uint density);
 
 #endif /* CLEAR_FUNC_H */

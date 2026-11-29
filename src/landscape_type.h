@@ -11,6 +11,7 @@
 #define LANDSCAPE_TYPE_H
 
 #include "core/enum_type.hpp"
+#include <vector>
 
 /** Landscape types */
 enum class LandscapeType : uint8_t {
@@ -19,7 +20,7 @@ enum class LandscapeType : uint8_t {
 	Tropic = 2, ///< Landscape with distinct rainforests and deserts,
 	Toyland = 3, ///< Landscape with funky industries and vehicles.
 };
-
+extern std::vector<LandscapeType> enabled_landscapes;
 /** Bitset of \c LandscapeType elements. */
 using LandscapeTypes = EnumBitSet<LandscapeType, uint8_t>;
 

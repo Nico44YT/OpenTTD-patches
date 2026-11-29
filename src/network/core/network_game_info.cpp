@@ -147,7 +147,6 @@ void FillStaticNetworkServerGameInfo()
 	_network_game_info.companies_max  = _settings_client.network.max_companies;
 	_network_game_info.map_width      = Map::SizeX();
 	_network_game_info.map_height     = Map::SizeY();
-	_network_game_info.landscape      = _settings_game.game_creation.landscape;
 	_network_game_info.dedicated      = _network_dedicated;
 	CopyGRFConfigList(_network_game_info.grfconfig, _grfconfig, false);
 

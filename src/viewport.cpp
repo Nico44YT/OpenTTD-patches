@@ -3199,7 +3199,7 @@ static inline uint32_t ViewportMapGetColourVegetationTree(const TileIndex tile, 
 {
 	if (IsTransparencySet(TransparencyOption::Trees)) {
 		ClearGround cg = _treeground_to_clearground[to_underlying(tg)];
-		if (cg == ClearGround::Snow && _settings_game.game_creation.landscape == LandscapeType::Tropic) cg = ClearGround::Desert;
+		if (cg == ClearGround::Snow && GetTileLandscape(tile) == LandscapeType::Tropic) cg = ClearGround::Desert;
 		uint32_t ground_colour = GetVegetationClearColour(slope, cg, td);
 
 		if (IsInvisibilitySet(TransparencyOption::Trees)) {
@@ -3217,7 +3217,7 @@ static inline uint32_t ViewportMapGetColourVegetationTree(const TileIndex tile, 
 		}
 	} else {
 		if (tg == TreeGround::SnowOrDesert || tg == TreeGround::RoughSnow) {
-			return GetVegetationClearColour(colour_index ^ slope, _settings_game.game_creation.landscape == LandscapeType::Tropic ? ClearGround::Desert : ClearGround::Snow, td);
+			return GetVegetationClearColour(colour_index ^ slope, GetTileLandscape(tile) == LandscapeType::Tropic ? ClearGround::Desert : ClearGround::Snow, td);
 		} else {
 			const uint rnd = std::min<uint>(tc ^ (((tile.base() & 3) ^ (TileY(tile) & 3)) * td), MAX_TREE_COUNT_BY_LANDSCAPE - 1);
 			return _vp_map_vegetation_tree_colours[slope][to_underlying(tg)][rnd];
@@ -3266,7 +3266,7 @@ static bool ViewportMapGetColourVegetationCustomObject(uint32_t &colour, const T
 							return do_clear_ground(ClearGround::Grass, GetObjectGroundDensity(tile));
 
 						case OBJECT_GROUND_SNOW_DESERT:
-							return do_clear_ground(_settings_game.game_creation.landscape == LandscapeType::Tropic ? ClearGround::Desert : ClearGround::Snow, GetObjectGroundDensity(tile));
+							return do_clear_ground(GetTileLandscape(tile) == LandscapeType::Tropic ? ClearGround::Desert : ClearGround::Snow, GetObjectGroundDensity(tile));
 
 						case OBJECT_GROUND_SHORE:
 							return do_water(true);

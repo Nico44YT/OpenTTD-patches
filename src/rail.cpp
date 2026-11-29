@@ -236,7 +236,7 @@ RailTypes GetCompanyRailTypes(CompanyID company, bool introduces)
 	for (const Engine *e : Engine::IterateType(VehicleType::Train)) {
 		const EngineInfo *ei = &e->info;
 
-		if (ei->climates.Test(_settings_game.game_creation.landscape) &&
+		if (ei->climates.Test(LandscapeType::Temperate) &&
 				(e->company_avail.Test(company) || date >= e->intro_date + DAYS_IN_YEAR)) {
 			const RailVehicleInfo *rvi = &e->VehInfo<RailVehicleInfo>();
 
@@ -266,7 +266,7 @@ RailTypes GetRailTypes(bool introduces)
 
 	for (const Engine *e : Engine::IterateType(VehicleType::Train)) {
 		const EngineInfo *ei = &e->info;
-		if (!ei->climates.Test(_settings_game.game_creation.landscape)) continue;
+		if (!ei->climates.Test(LandscapeType::Temperate)) continue;
 
 		const RailVehicleInfo *rvi = &e->VehInfo<RailVehicleInfo>();
 		if (rvi->railveh_type != RailVehicleType::Wagon) {

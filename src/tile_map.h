@@ -68,6 +68,15 @@ inline void SetTileHeight(TileIndex tile, uint height)
 	_m[tile].height = height;
 }
 
+inline void SetTileLandscape(TileIndex tile, LandscapeType landscape)
+{
+	_me[tile].biome = static_cast<uint8_t>(landscape);
+}
+
+inline LandscapeType GetTileLandscape(TileIndex tile) {
+	return static_cast<LandscapeType>(_me[tile].biome);
+}
+
 /**
  * Returns the height of a tile in pixels.
  *

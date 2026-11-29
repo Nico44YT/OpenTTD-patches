@@ -641,7 +641,9 @@ void ResetNewGRFData()
 	ResetNewGRFErrors();
 
 	/* Set up the default cargo types */
-	SetupCargoForClimate(_settings_game.game_creation.landscape);
+	for (LandscapeType land : enabled_landscapes) {
+		SetupCargoForClimate(land);
+	}
 
 	/* Reset misc GRF features and train list display variables */
 	_misc_grf_features = {};
@@ -881,7 +883,7 @@ static void CalculateRefitMasks()
 						/* Tankers */
 						_gted[engine].cargo_allowed = {CargoClass::Liquid};
 						_gted[engine].cargo_disallowed = {};
-					} else if (_settings_game.game_creation.landscape == LandscapeType::Toyland) {
+					} else if (false) {
 						/* No tanker in toyland :( so include liquids in the cargo ships */
 						_gted[engine].cargo_allowed = {CargoClass::Mail, CargoClass::Armoured, CargoClass::Express, CargoClass::Bulk, CargoClass::PieceGoods, CargoClass::Liquid};
 						_gted[engine].cargo_disallowed = {CargoClass::Passengers};
@@ -900,7 +902,7 @@ static void CalculateRefitMasks()
 					/* Train wagons and road vehicles are classified by their default cargo type */
 					CargoLabel label = GetActiveCargoLabel(ei->cargo_label);
 					for (const auto &drm : _default_refit_masks) {
-						if (!drm.climate.Test(_settings_game.game_creation.landscape)) continue;
+						if (!drm.climate.Test(LandscapeType::Temperate)) continue;
 						if (drm.cargo_label != label) continue;
 
 						_gted[engine].cargo_allowed = drm.cargo_allowed;
@@ -1038,7 +1040,7 @@ static void FinaliseEngineArray()
 			e->info.variant_id = GetNewEngineID(e->grf_prop.grffile, e->type, e->info.variant_id.base());
 		}
 
-		if (!e->info.climates.Test(_settings_game.game_creation.landscape)) continue;
+		if (!e->info.climates.Test(LandscapeType::Temperate)) continue;
 
 		switch (e->type) {
 			case VehicleType::Train:
@@ -1270,10 +1272,12 @@ static void FinaliseHouseArray()
 		}
 	}
 
-	HouseZones climate_mask = GetClimateMaskForLandscape();
-	for (HouseZone climate : climate_mask.IterateSetBits()) {
-		for (HouseZone zone = HouseZone::TownEdge; zone != HouseZone::TownEnd; ++zone) {
-			EnsureEarlyHouse({climate, zone});
+	for (LandscapeType land : enabled_landscapes) {
+		HouseZones climate_mask = GetClimateMaskForLandscape(land);
+		for (HouseZone climate : climate_mask.IterateSetBits()) {
+			for (HouseZone zone = HouseZone::TownEdge; zone != HouseZone::TownEnd; ++zone) {
+				EnsureEarlyHouse({climate, zone});
+			}
 		}
 	}
 }

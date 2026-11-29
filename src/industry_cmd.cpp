@@ -88,7 +88,8 @@ void ResetIndustries()
 
 	/* Enable only the current climate industries */
 	for (auto it = std::begin(_industry_specs); it != industry_insert; ++it) {
-		it->enabled = it->climate_availability.Test(_settings_game.game_creation.landscape);
+		//it->enabled = it->climate_availability.Test(LandscapeType::Temperate);
+		it->enabled = true;
 	}
 
 	auto industry_tile_insert = std::copy(std::begin(_origin_industry_tile_specs), std::end(_origin_industry_tile_specs), std::begin(_industry_tile_specs));
@@ -1094,13 +1095,13 @@ static void SetupFarmFieldFence(TileIndex tile, int size, uint8_t type, DiagDire
 
 static void PlantFarmField(TileIndex tile, IndustryID industry)
 {
-	if (_settings_game.game_creation.landscape == LandscapeType::Arctic) {
+	if (GetTileLandscape(tile) == LandscapeType::Arctic) {
 		if (GetTileZ(tile) + 2 >= GetSnowLine()) return;
 	}
 
 	/* determine field size */
 	uint32_t r = (Random() & 0x303) + 0x404;
-	if (_settings_game.game_creation.landscape == LandscapeType::Arctic) r += 0x404;
+	if (GetTileLandscape(tile) == LandscapeType::Arctic) r += 0x404;
 	uint size_x = GB(r, 0, 8);
 	uint size_y = GB(r, 8, 8);
 
@@ -1133,7 +1134,7 @@ static void PlantFarmField(TileIndex tile, IndustryID industry)
 	}
 
 	int type = 3;
-	if (_settings_game.game_creation.landscape != LandscapeType::Arctic && _settings_game.game_creation.landscape != LandscapeType::Tropic) {
+	if (GetTileLandscape(tile) != LandscapeType::Arctic && GetTileLandscape(tile) != LandscapeType::Tropic) {
 		type = _plantfarmfield_type[Random() & 0xF];
 	}
 
@@ -1317,7 +1318,7 @@ static CommandCost CheckNewIndustry_None(TileIndex)
  */
 static CommandCost CheckNewIndustry_Forest(TileIndex tile)
 {
-	if (_settings_game.game_creation.landscape == LandscapeType::Arctic) {
+	if (GetTileLandscape(tile) == LandscapeType::Arctic) {
 		if (IsTileZBelow(tile, HighestSnowLine() + 2)) {
 			return CommandCost(STR_ERROR_FOREST_CAN_ONLY_BE_PLANTED);
 		}
@@ -1386,7 +1387,7 @@ static CommandCost CheckNewIndustry_OilRig(TileIndex tile)
  */
 static CommandCost CheckNewIndustry_Farm(TileIndex tile)
 {
-	if (_settings_game.game_creation.landscape == LandscapeType::Arctic) {
+	if (GetTileLandscape(tile) == LandscapeType::Arctic) {
 		if (IsTileZAbove(tile, HighestSnowLine() - 3)) {
 			return CommandCost(STR_ERROR_SITE_UNSUITABLE);
 		}
@@ -2406,7 +2407,7 @@ static uint32_t GetScaledIndustryGenerationProbability(IndustryType it, std::opt
 	const IndustrySpec *ind_spc = GetIndustrySpec(it);
 	if (water.has_value() && ind_spc->behaviour.Test(IndustryBehaviour::BuiltOnWater) != *water) return 0;
 
-	uint32_t chance = ind_spc->appear_creation[to_underlying(_settings_game.game_creation.landscape)];
+	uint32_t chance = ind_spc->appear_creation[to_underlying(LandscapeType::Temperate)];
 	if (!ind_spc->enabled || ind_spc->layouts.empty() ||
 			(_game_mode != GameMode::Editor && _settings_game.difficulty.industry_density == IndustryDensity::FundedOnly) ||
 			(_settings_game.economy.spawn_primary_industry_only && !ind_spc->IsRawIndustry()) ||
@@ -2443,7 +2444,7 @@ static uint16_t GetIndustryGamePlayProbability(IndustryType it, uint8_t *min_num
 		return 0;
 	}
 
-	uint8_t chance = ind_spc->appear_ingame[to_underlying(_settings_game.game_creation.landscape)];
+	uint8_t chance = ind_spc->appear_ingame[to_underlying(LandscapeType::Temperate)];
 	if (!ind_spc->enabled || ind_spc->layouts.empty() ||
 			(ind_spc->behaviour.Test(IndustryBehaviour::Before1950) && CalTime::CurYear() > 1950) ||
 			(ind_spc->behaviour.Test(IndustryBehaviour::After1960) && CalTime::CurYear() < 1960) ||
@@ -2883,7 +2884,7 @@ static bool CheckIndustryCloseDownProtection(IndustryType type)
 	const IndustrySpec *indspec = GetIndustrySpec(type);
 
 	/* oil wells (or the industries with that flag set) are always allowed to closedown */
-	if (indspec->behaviour.Test(IndustryBehaviour::DontIncrProd) && _settings_game.game_creation.landscape == LandscapeType::Temperate) return false;
+	//if (indspec->behaviour.Test(IndustryBehaviour::DontIncrProd) && _settings_game.game_creation.landscape == LandscapeType::Temperate) return false;
 	return !indspec->behaviour.Test(IndustryBehaviour::CanCloseLastInstance) && Industry::GetIndustryTypeCount(type) <= 1;
 }
 
@@ -3051,7 +3052,7 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 
 	if (standard || (!callback_enabled && indspec->life_type.Any({IndustryLifeType::Organic, IndustryLifeType::Extractive}))) {
 		/* decrease or increase */
-		bool only_decrease = indspec->behaviour.Test(IndustryBehaviour::DontIncrProd) && _settings_game.game_creation.landscape == LandscapeType::Temperate;
+		bool only_decrease = indspec->behaviour.Test(IndustryBehaviour::DontIncrProd) && GetTileLandscape(i->location.tile) == LandscapeType::Temperate;
 
 		if (original_economy) {
 			if (only_decrease || Chance16(1, 3)) {

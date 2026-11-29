@@ -494,6 +494,7 @@ inline void MakeLockTile(TileIndex t, Owner o, LockPart part, DiagDirection dir,
 	_me[t].m6 = 0;
 	_me[t].m7 = 0;
 	_me[t].m8 = 0;
+	_me[t].biome = 0;
 }
 
 /**

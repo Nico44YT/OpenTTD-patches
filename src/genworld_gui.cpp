@@ -44,6 +44,10 @@
 
 #include "safeguards.h"
 
+static bool _temperate_enabled = false;
+static bool _arctic_enabled = false;
+static bool _tropic_enabled = false;
+static bool _toyland_enabled = false;
 
 extern void MakeNewgameSettingsLive();
 
@@ -71,6 +75,48 @@ static uint GetMapHeightLimit()
 void SetNewLandscapeType(LandscapeType landscape)
 {
 	_settings_newgame.game_creation.landscape = landscape;
+
+	switch (landscape) {
+		case LandscapeType::Temperate:
+			_temperate_enabled = !_temperate_enabled;
+			break;
+		case LandscapeType::Arctic:
+			_arctic_enabled = !_arctic_enabled;
+			break;
+		case LandscapeType::Tropic:
+			_tropic_enabled = !_tropic_enabled;
+			break;
+		case LandscapeType::Toyland:
+			_toyland_enabled = !_toyland_enabled;
+			break;
+	}
+
+	enabled_landscapes.clear();
+	if (_temperate_enabled) enabled_landscapes.push_back(LandscapeType::Temperate);
+	if (_arctic_enabled) enabled_landscapes.push_back(LandscapeType::Arctic);
+	if (_tropic_enabled) enabled_landscapes.push_back(LandscapeType::Tropic);
+	if (_toyland_enabled) enabled_landscapes.push_back(LandscapeType::Toyland);
+
+	std::string f;
+	for (LandscapeType land : enabled_landscapes) {
+		switch (land) {
+			case LandscapeType::Temperate:
+				f += "Temperate, ";
+				break;
+			case LandscapeType::Arctic:
+				f += "Arctic, ";
+				break;
+			case LandscapeType::Tropic:
+				f += "Tropic, ";
+				break;
+			case LandscapeType::Toyland:
+				f += "Toyland";
+				break;
+		}
+	}
+
+	Debug(map, 0, "Enabled maps: {}", f);
+
 	InvalidateWindowClassesData(WindowClass::SelectGame);
 	InvalidateWindowClassesData(WindowClass::GenerateLandscape);
 }
@@ -479,7 +525,10 @@ struct GenerateLandscapeWindow : public Window {
 	{
 		this->InitNested(number);
 
-		this->LowerWidget(to_underlying(_settings_newgame.game_creation.landscape) + WID_GL_TEMPERATE);
+		if (_temperate_enabled) this->LowerWidget(WID_GL_TEMPERATE);
+		if (_arctic_enabled) this->LowerWidget(WID_GL_ARCTIC);
+		if (_tropic_enabled) this->LowerWidget(WID_GL_TROPICAL);
+		if (_toyland_enabled) this->LowerWidget(WID_GL_TOYLAND);
 
 		this->mode = (GenerateLandscapeWindowMode)this->window_number;
 
@@ -597,10 +646,10 @@ struct GenerateLandscapeWindow : public Window {
 		}
 
 		/* Update the climate buttons */
-		this->SetWidgetLoweredState(WID_GL_TEMPERATE, _settings_newgame.game_creation.landscape == LandscapeType::Temperate);
-		this->SetWidgetLoweredState(WID_GL_ARCTIC,    _settings_newgame.game_creation.landscape == LandscapeType::Arctic);
-		this->SetWidgetLoweredState(WID_GL_TROPICAL,  _settings_newgame.game_creation.landscape == LandscapeType::Tropic);
-		this->SetWidgetLoweredState(WID_GL_TOYLAND,   _settings_newgame.game_creation.landscape == LandscapeType::Toyland);
+		this->SetWidgetLoweredState(WID_GL_TEMPERATE, _temperate_enabled);
+		this->SetWidgetLoweredState(WID_GL_ARCTIC,    _arctic_enabled);
+		this->SetWidgetLoweredState(WID_GL_TROPICAL,  _tropic_enabled);
+		this->SetWidgetLoweredState(WID_GL_TOYLAND,   _toyland_enabled);
 
 		/* You can't select smoothness / non-water borders if not terragenesis */
 		if (mode == GLWM_GENERATE) {
@@ -614,25 +663,27 @@ struct GenerateLandscapeWindow : public Window {
 			this->SetWidgetLoweredState(WID_GL_WATER_SE, _settings_newgame.game_creation.water_borders.Test(BorderFlag::SouthEast));
 			this->SetWidgetLoweredState(WID_GL_WATER_SW, _settings_newgame.game_creation.water_borders.Test(BorderFlag::SouthWest));
 
-			this->SetWidgetsDisabledState(_settings_newgame.game_creation.land_generator == LG_ORIGINAL && (_settings_newgame.game_creation.landscape == LandscapeType::Arctic || _settings_newgame.game_creation.landscape == LandscapeType::Tropic),
+			this->SetWidgetsDisabledState(_settings_newgame.game_creation.land_generator == LG_ORIGINAL &&
+				(_arctic_enabled || _tropic_enabled),
 					WID_GL_MAX_HEIGHT_PULLDOWN, WID_GL_WATER_PULLDOWN);
 		}
 
 		/* Disable snowline if not arctic */
-		this->SetWidgetDisabledState(WID_GL_SNOW_COVERAGE_TEXT, _settings_newgame.game_creation.landscape != LandscapeType::Arctic || _settings_newgame.game_creation.climate_threshold_mode != 0);
-		this->SetWidgetDisabledState(WID_GL_SNOW_LEVEL_TEXT, _settings_newgame.game_creation.landscape != LandscapeType::Arctic || _settings_newgame.game_creation.climate_threshold_mode == 0);
+		this->SetWidgetDisabledState(WID_GL_SNOW_COVERAGE_TEXT, !_arctic_enabled);
+		this->SetWidgetDisabledState(WID_GL_SNOW_LEVEL_TEXT, !_arctic_enabled);
 		/* Disable desert if not tropic */
-		this->SetWidgetDisabledState(WID_GL_DESERT_COVERAGE_TEXT, _settings_newgame.game_creation.landscape != LandscapeType::Tropic || _settings_newgame.game_creation.climate_threshold_mode != 0);
-		this->SetWidgetDisabledState(WID_GL_RAINFOREST_LEVEL_TEXT, _settings_newgame.game_creation.landscape != LandscapeType::Tropic || _settings_newgame.game_creation.climate_threshold_mode == 0);
+		this->SetWidgetDisabledState(WID_GL_DESERT_COVERAGE_TEXT, !_tropic_enabled);
+		this->SetWidgetDisabledState(WID_GL_RAINFOREST_LEVEL_TEXT, !_tropic_enabled);
 
 		/* Set snow/rainforest selections */
 		int climate_plane = 0;
-		switch (_settings_newgame.game_creation.landscape) {
-			case LandscapeType::Temperate: climate_plane = SZSP_VERTICAL; break;
-			case LandscapeType::Arctic:    climate_plane = _settings_newgame.game_creation.climate_threshold_mode ? 2 : 0; break;
-			case LandscapeType::Tropic:    climate_plane = _settings_newgame.game_creation.climate_threshold_mode ? 3 : 1; break;
-			case LandscapeType::Toyland:   climate_plane = SZSP_VERTICAL; break;
-		}
+		//switch (_settings_newgame.game_creation.landscape) {
+		//	case LandscapeType::Temperate: climate_plane = SZSP_VERTICAL; break;
+		//	case LandscapeType::Arctic:    climate_plane = _settings_newgame.game_creation.climate_threshold_mode ? 2 : 0; break;
+		//	case LandscapeType::Tropic:    climate_plane = _settings_newgame.game_creation.climate_threshold_mode ? 3 : 1; break;
+		//	case LandscapeType::Toyland:   climate_plane = SZSP_VERTICAL; break;
+		//}
+		climate_plane = SZSP_VERTICAL;
 		this->GetWidget<NWidgetStacked>(WID_GL_CLIMATE_SEL_LABEL)->SetDisplayedPlane(climate_plane);
 		this->GetWidget<NWidgetStacked>(WID_GL_CLIMATE_SEL_SELECTOR)->SetDisplayedPlane(climate_plane);
 
@@ -643,14 +694,14 @@ struct GenerateLandscapeWindow : public Window {
 		}
 		this->SetWidgetDisabledState(WID_GL_START_DATE_DOWN, _settings_newgame.game_creation.starting_year <= CalTime::MIN_YEAR);
 		this->SetWidgetDisabledState(WID_GL_START_DATE_UP,   _settings_newgame.game_creation.starting_year >= CalTime::MAX_YEAR);
-		this->SetWidgetDisabledState(WID_GL_SNOW_COVERAGE_DOWN, _settings_newgame.game_creation.snow_coverage <= 0 || _settings_newgame.game_creation.landscape != LandscapeType::Arctic);
-		this->SetWidgetDisabledState(WID_GL_SNOW_COVERAGE_UP,   _settings_newgame.game_creation.snow_coverage >= 100 || _settings_newgame.game_creation.landscape != LandscapeType::Arctic);
-		this->SetWidgetDisabledState(WID_GL_DESERT_COVERAGE_DOWN, _settings_newgame.game_creation.desert_coverage <= 0 || _settings_newgame.game_creation.landscape != LandscapeType::Tropic);
-		this->SetWidgetDisabledState(WID_GL_DESERT_COVERAGE_UP,   _settings_newgame.game_creation.desert_coverage >= 100 || _settings_newgame.game_creation.landscape != LandscapeType::Tropic);
-		this->SetWidgetDisabledState(WID_GL_SNOW_LEVEL_DOWN, _settings_newgame.game_creation.snow_line_height <= MIN_SNOWLINE_HEIGHT || _settings_newgame.game_creation.landscape != LandscapeType::Arctic);
-		this->SetWidgetDisabledState(WID_GL_SNOW_LEVEL_UP,   _settings_newgame.game_creation.snow_line_height >= MAX_SNOWLINE_HEIGHT || _settings_newgame.game_creation.landscape != LandscapeType::Arctic);
-		this->SetWidgetDisabledState(WID_GL_RAINFOREST_LEVEL_DOWN, _settings_newgame.game_creation.rainforest_line_height <= MIN_RAINFOREST_HEIGHT || _settings_newgame.game_creation.landscape != LandscapeType::Tropic);
-		this->SetWidgetDisabledState(WID_GL_RAINFOREST_LEVEL_UP,   _settings_newgame.game_creation.rainforest_line_height >= MAX_RAINFOREST_HEIGHT || _settings_newgame.game_creation.landscape != LandscapeType::Tropic);
+		this->SetWidgetDisabledState(WID_GL_SNOW_COVERAGE_DOWN, _settings_newgame.game_creation.snow_coverage <= 0 || true);
+		this->SetWidgetDisabledState(WID_GL_SNOW_COVERAGE_UP,   _settings_newgame.game_creation.snow_coverage >= 100 || true);
+		this->SetWidgetDisabledState(WID_GL_DESERT_COVERAGE_DOWN, _settings_newgame.game_creation.desert_coverage <= 0 || true);
+		this->SetWidgetDisabledState(WID_GL_DESERT_COVERAGE_UP,   _settings_newgame.game_creation.desert_coverage >= 100 || true);
+		this->SetWidgetDisabledState(WID_GL_SNOW_LEVEL_DOWN, _settings_newgame.game_creation.snow_line_height <= MIN_SNOWLINE_HEIGHT || true);
+		this->SetWidgetDisabledState(WID_GL_SNOW_LEVEL_UP,   _settings_newgame.game_creation.snow_line_height >= MAX_SNOWLINE_HEIGHT || true);
+		this->SetWidgetDisabledState(WID_GL_RAINFOREST_LEVEL_DOWN, _settings_newgame.game_creation.rainforest_line_height <= MIN_RAINFOREST_HEIGHT || true);
+		this->SetWidgetDisabledState(WID_GL_RAINFOREST_LEVEL_UP,   _settings_newgame.game_creation.rainforest_line_height >= MAX_RAINFOREST_HEIGHT || true);
 
 		/* Do not allow a custom sea level or terrain type with the original land generator. */
 		if (_settings_newgame.game_creation.land_generator == LG_ORIGINAL) {
@@ -1268,7 +1319,7 @@ struct CreateScenarioWindow : public Window
 	CreateScenarioWindow(WindowDesc &desc, WindowNumber window_number) : Window(desc)
 	{
 		this->InitNested(window_number);
-		this->LowerWidget(to_underlying(_settings_newgame.game_creation.landscape) + WID_CS_TEMPERATE);
+		this->LowerWidget(to_underlying(LandscapeType::Temperate) + WID_CS_TEMPERATE);
 		SetDropDownColor();
 	}
 
@@ -1299,10 +1350,10 @@ struct CreateScenarioWindow : public Window
 		this->SetWidgetDisabledState(WID_CS_FLAT_LAND_HEIGHT_DOWN, _settings_newgame.game_creation.se_flat_world_height <= 0);
 		this->SetWidgetDisabledState(WID_CS_FLAT_LAND_HEIGHT_UP,   _settings_newgame.game_creation.se_flat_world_height >= GetMapHeightLimit());
 
-		this->SetWidgetLoweredState(WID_CS_TEMPERATE, _settings_newgame.game_creation.landscape == LandscapeType::Temperate);
-		this->SetWidgetLoweredState(WID_CS_ARCTIC,    _settings_newgame.game_creation.landscape == LandscapeType::Arctic);
-		this->SetWidgetLoweredState(WID_CS_TROPICAL,  _settings_newgame.game_creation.landscape == LandscapeType::Tropic);
-		this->SetWidgetLoweredState(WID_CS_TOYLAND,   _settings_newgame.game_creation.landscape == LandscapeType::Toyland);
+		this->SetWidgetLoweredState(WID_CS_TEMPERATE, true);
+		this->SetWidgetLoweredState(WID_CS_ARCTIC,    false);
+		this->SetWidgetLoweredState(WID_CS_TROPICAL,  false);
+		this->SetWidgetLoweredState(WID_CS_TOYLAND,   false);
 
 		this->DrawWidgets();
 	}
@@ -1346,7 +1397,7 @@ struct CreateScenarioWindow : public Window
 			case WID_CS_ARCTIC:
 			case WID_CS_TROPICAL:
 			case WID_CS_TOYLAND:
-				this->RaiseWidget(to_underlying(_settings_newgame.game_creation.landscape) + WID_CS_TEMPERATE);
+				this->RaiseWidget(to_underlying(LandscapeType::Temperate) + WID_CS_TEMPERATE);
 				SetNewLandscapeType(LandscapeType(widget - WID_CS_TEMPERATE));
 				break;
 

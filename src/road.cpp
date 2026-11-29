@@ -231,7 +231,7 @@ RoadTypes GetCompanyRoadTypes(CompanyID company, bool introduces)
 	for (const Engine *e : Engine::IterateType(VehicleType::Road)) {
 		const EngineInfo *ei = &e->info;
 
-		if (ei->climates.Test(_settings_game.game_creation.landscape) &&
+		if (ei->climates.Test(LandscapeType::Temperate) &&
 				(e->company_avail.Test(company) || CalTime::CurDate() >= e->intro_date + DAYS_IN_YEAR)) {
 			const RoadVehicleInfo *rvi = &e->VehInfo<RoadVehicleInfo>();
 			assert(rvi->roadtype < ROADTYPE_END);
@@ -258,7 +258,7 @@ RoadTypes GetRoadTypes(bool introduces)
 
 	for (const Engine *e : Engine::IterateType(VehicleType::Road)) {
 		const EngineInfo *ei = &e->info;
-		if (!ei->climates.Test(_settings_game.game_creation.landscape)) continue;
+		if (!ei->climates.Test(LandscapeType::Temperate)) continue;
 
 		const RoadVehicleInfo *rvi = &e->VehInfo<RoadVehicleInfo>();
 		assert(rvi->roadtype < ROADTYPE_END);

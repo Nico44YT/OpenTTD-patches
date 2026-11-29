@@ -1877,7 +1877,7 @@ public:
 	 */
 	void SetClimateMask()
 	{
-		this->climate_mask = GetClimateMaskForLandscape();
+		this->climate_mask = GetClimateMaskForLandscape(LandscapeType::Temperate);
 
 		/* In some cases, not all 'classes' (house zones) have distinct houses, so we need to disable those.
 		 * As we need to check all types, and this cannot change with the picker window open, pre-calculate it.

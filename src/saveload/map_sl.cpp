@@ -356,6 +356,33 @@ struct MAP8ChunkHandler : ChunkHandler {
 	}
 };
 
+struct BIOMEChunkHandler : ChunkHandler {
+	BIOMEChunkHandler() : ChunkHandler("BIOM", ChunkType::Riff) {}
+
+	void Load() const override
+	{
+		std::array<uint8_t, MAP_SL_BUF_SIZE> buf;
+		const uint32_t size = Map::Size();
+
+		for (TileIndex i(0); i != size;) {
+			SlCopy<VarFileType::U8>(buf);
+			for (uint j = 0; j != MAP_SL_BUF_SIZE; j++) _me[i++].biome = buf[j];
+		}
+	}
+
+	void Save() const override
+	{
+		std::array<uint8_t, MAP_SL_BUF_SIZE> buf;
+		const uint32_t size = Map::Size();
+
+		SlSetLength(size * sizeof(uint8_t));
+		for (TileIndex i(0); i != size;) {
+			for (uint j = 0; j != MAP_SL_BUF_SIZE; j++) buf[j] = _me[i++].biome;
+			SlCopy<VarFileType::U8>(buf);
+		}
+	}
+};
+
 static const MAPSChunkHandler MAPS;
 static const MAPTChunkHandler MAPT;
 static const MAPHChunkHandler MAPH;
@@ -367,6 +394,7 @@ static const MAP5ChunkHandler MAP5;
 static const MAPEChunkHandler MAPE;
 static const MAP7ChunkHandler MAP7;
 static const MAP8ChunkHandler MAP8;
+static const BIOMEChunkHandler BIOMEChunk;
 static const ChunkHandlerRef map_chunk_handlers[] = {
 	MAPS,
 	MAPT,
@@ -379,6 +407,7 @@ static const ChunkHandlerRef map_chunk_handlers[] = {
 	MAPE,
 	MAP7,
 	MAP8,
+	BIOMEChunk,
 };
 
 extern const ChunkHandlerTable _map_chunk_handlers(map_chunk_handlers);

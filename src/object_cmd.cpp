@@ -970,7 +970,7 @@ static void TileLoop_Object(TileIndex tile)
 		if (GetObjectGroundType(tile) == OBJECT_GROUND_SHORE) {
 			TileLoop_Water(tile);
 		} else {
-			switch (_settings_game.game_creation.landscape) {
+			switch (GetTileLandscape(tile)) {
 				case LandscapeType::Tropic: TileLoopObjectGroundDesert(tile); break;
 				case LandscapeType::Arctic: TileLoopObjectGroundAlps(tile);   break;
 				default: break;
